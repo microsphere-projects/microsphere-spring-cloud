@@ -3,9 +3,11 @@ package io.microsphere.spring.cloud.openfeign.autorefresh;
 import org.springframework.cloud.context.environment.EnvironmentChangeEvent;
 import org.springframework.context.ApplicationListener;
 
+import java.util.LinkedHashMap;
 import java.util.Map;
 import java.util.Set;
-import java.util.stream.Collectors;
+
+import static io.microsphere.collection.SetUtils.newHashSet;
 
 /**
  * @author <a href="mailto:maimengzzz@gmail.com">韩超</a>
@@ -68,14 +70,41 @@ public class FeignClientConfigurationChangedListener implements ApplicationListe
      */
     protected Map<String, Set<String>> resolveChangedClient(EnvironmentChangeEvent event) {
         Set<String> keys = event.getKeys();
-        return keys.stream()
-                .filter(str -> str.startsWith(PREFIX))
-                .map(str -> str.replace(PREFIX, ""))
-                .collect(Collectors.groupingBy(str -> {
-                    int index = str.indexOf(".");
-                    return str.substring(0, index);
-                }, Collectors.toSet()));
+        Set<String> clientNames = this.registry.getClientNames();
+        Map<String, Set<String>> effectiveClients = new LinkedHashMap<>();
+        for (String key : keys) {
+            if (!key.startsWith(PREFIX)) {
+                continue;
+            }
+            String changedConfig = key.substring(PREFIX.length());
+            String clientName = matchClientName(changedConfig, clientNames);
+            if (clientName == null) {
+                continue;
+            }
+            String subConfig = changedConfig.substring(clientName.length() + 1);
+            if (subConfig.isEmpty()) {
+                continue;
+            }
+            effectiveClients.computeIfAbsent(clientName, name -> newHashSet()).add(subConfig);
+        }
+        return effectiveClients;
+    }
 
+    private static String matchClientName(String changedConfig, Set<String> clientNames) {
+        if (clientNames.contains(changedConfig)) {
+            return null;
+        }
+        String matchedClientName = null;
+        for (String clientName : clientNames) {
+            if (clientName.isEmpty()) {
+                continue;
+            }
+            if (changedConfig.startsWith(clientName + ".") &&
+                    (matchedClientName == null || clientName.length() > matchedClientName.length())) {
+                matchedClientName = clientName;
+            }
+        }
+        return matchedClientName;
     }
 
 }

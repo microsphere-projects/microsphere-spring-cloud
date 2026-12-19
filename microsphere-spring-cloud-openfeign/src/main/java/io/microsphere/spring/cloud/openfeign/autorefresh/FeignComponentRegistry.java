@@ -176,6 +176,19 @@ public class FeignComponentRegistry {
     }
 
     /**
+     * Returns the names of all Feign clients known to this registry, including the default
+     * client name and all clients with registered components or interceptors.
+     *
+     * @return the set of registered Feign client names
+     */
+    public Set<String> getClientNames() {
+        Set<String> clientNames = newHashSet(this.refreshableComponents.keySet());
+        clientNames.addAll(this.interceptorsMap.keySet());
+        clientNames.add(this.defaultClientName);
+        return clientNames;
+    }
+
+    /**
      * Refreshes the Feign components for the specified client whose configurations have changed.
      *
      * <h3>Example Usage</h3>
