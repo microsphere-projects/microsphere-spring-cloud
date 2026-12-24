@@ -31,6 +31,7 @@ import org.junit.jupiter.api.Test;
 import org.springframework.context.support.GenericApplicationContext;
 
 import java.util.List;
+import java.util.Set;
 
 import static io.microsphere.spring.cloud.openfeign.autorefresh.FeignComponentRegistry.getComponentClass;
 import static io.microsphere.spring.cloud.openfeign.components.NoOpRequestInterceptor.INSTANCE;
@@ -137,6 +138,18 @@ class FeignComponentRegistryTest {
     void testRegisterRequestInterceptor() {
         assertTrue(this.registry.registerRequestInterceptor(this.clientName, INSTANCE) instanceof CompositedRequestInterceptor);
         assertSame(INSTANCE, this.registry.registerRequestInterceptor(this.clientName, INSTANCE));
+    }
+
+    @Test
+    void testGetClientNames() {
+        assertEquals(Set.of(this.clientName), this.registry.getClientNames());
+
+        this.registry.register("component-client", () -> {
+        });
+        this.registry.registerRequestInterceptor("interceptor-client", INSTANCE);
+
+        assertEquals(Set.of(this.clientName, "component-client", "interceptor-client"),
+                this.registry.getClientNames());
     }
 
     @Test
