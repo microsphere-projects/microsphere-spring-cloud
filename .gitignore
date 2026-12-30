@@ -70,3 +70,6 @@ compiler/.gradle/*
 
 # others
 build.txt
+
+# Workbuddy
+.workbuddy/
