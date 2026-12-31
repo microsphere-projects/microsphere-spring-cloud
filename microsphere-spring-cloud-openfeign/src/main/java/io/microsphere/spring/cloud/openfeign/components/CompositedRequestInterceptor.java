@@ -129,14 +129,16 @@ public class CompositedRequestInterceptor implements RequestInterceptor, Refresh
         FeignClientConfiguration defaultConfiguration = config.get(properties.getDefaultConfig());
         FeignClientConfiguration currentConfiguration = config.get(contextId);
 
-        addAll(defaultConfiguration::getRequestInterceptors, interceptors);
-        addAll(currentConfiguration::getRequestInterceptors, interceptors);
-
-        putIfAbsent(defaultConfiguration::getDefaultRequestHeaders, headers);
-        putIfAbsent(currentConfiguration::getDefaultRequestHeaders, headers);
-
-        putIfAbsent(defaultConfiguration::getDefaultQueryParameters, params);
-        putIfAbsent(currentConfiguration::getDefaultQueryParameters, params);
+        if (defaultConfiguration != null) {
+            addAll(defaultConfiguration::getRequestInterceptors, interceptors);
+            putIfAbsent(defaultConfiguration::getDefaultRequestHeaders, headers);
+            putIfAbsent(defaultConfiguration::getDefaultQueryParameters, params);
+        }
+        if (currentConfiguration != null) {
+            addAll(currentConfiguration::getRequestInterceptors, interceptors);
+            putIfAbsent(currentConfiguration::getDefaultRequestHeaders, headers);
+            putIfAbsent(currentConfiguration::getDefaultQueryParameters, params);
+        }
 
         synchronized (this.set) {
             this.set.clear();
