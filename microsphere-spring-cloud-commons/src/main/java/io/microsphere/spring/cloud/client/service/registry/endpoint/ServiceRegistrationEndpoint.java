@@ -1,9 +1,27 @@
+/*
+ * Licensed to the Apache Software Foundation (ASF) under one or more
+ * contributor license agreements.  See the NOTICE file distributed with
+ * this work for additional information regarding copyright ownership.
+ * The ASF licenses this file to You under the Apache License, Version 2.0
+ * (the "License"); you may not use this file except in compliance with
+ * the License.  You may obtain a copy of the License at
+ *
+ *     http://www.apache.org/licenses/LICENSE-2.0
+ *
+ * Unless required by applicable law or agreed to in writing, software
+ * distributed under the License is distributed on an "AS IS" BASIS,
+ * WITHOUT WARRANTIES OR CONDITIONS OF ANY KIND, either express or implied.
+ * See the License for the specific language governing permissions and
+ * limitations under the License.
+ */
+
 package io.microsphere.spring.cloud.client.service.registry.endpoint;
 
 import org.springframework.boot.actuate.endpoint.annotation.Endpoint;
 import org.springframework.boot.actuate.endpoint.annotation.ReadOperation;
 import org.springframework.boot.actuate.endpoint.annotation.WriteOperation;
 import org.springframework.cloud.client.serviceregistry.AbstractAutoServiceRegistration;
+import org.springframework.cloud.client.serviceregistry.ServiceRegistry;
 
 import java.util.Map;
 
@@ -14,7 +32,7 @@ import static io.microsphere.reflect.MethodUtils.invokeMethod;
 /**
  * The {@link Endpoint @Endpoint} for Service Registration
  *
- * @author <a href="mailto:mercyblitz@gmail.com">Mercy<a/>
+ * @author <a href="mailto:mercyblitz@gmail.com">Mercy</a>
  * @see AbstractAutoServiceRegistration
  * @see Endpoint
  * @since 1.0.0
@@ -27,7 +45,7 @@ public class ServiceRegistrationEndpoint extends AbstractServiceRegistrationEndp
      * registration details, port, status, and running state.
      * This is a read operation exposed via the {@code /actuator/serviceRegistration} endpoint.
      *
-     * <h3>Example Usage</h3>
+     * <h4>Example Usage</h4>
      * <pre>{@code
      * // Via actuator HTTP GET to /actuator/serviceRegistration
      * ServiceRegistrationEndpoint endpoint = context.getBean(ServiceRegistrationEndpoint.class);
@@ -57,7 +75,7 @@ public class ServiceRegistrationEndpoint extends AbstractServiceRegistrationEndp
      * Registers the service with the {@link ServiceRegistry} if it is not already running.
      * This is a write operation exposed via the {@code /actuator/serviceRegistration} endpoint.
      *
-     * <h3>Example Usage</h3>
+     * <h4>Example Usage</h4>
      * <pre>{@code
      * // Via actuator HTTP POST to /actuator/serviceRegistration
      * ServiceRegistrationEndpoint endpoint = context.getBean(ServiceRegistrationEndpoint.class);

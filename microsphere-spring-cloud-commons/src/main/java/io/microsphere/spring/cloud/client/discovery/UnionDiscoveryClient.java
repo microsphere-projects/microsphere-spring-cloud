@@ -41,7 +41,7 @@ import static io.microsphere.spring.cloud.client.discovery.constants.DiscoveryCl
 /**
  * The {@link DiscoveryClient} implementation for a union of the given {@link DiscoveryClient}
  *
- * <h3>Example Usage</h3>
+ * <h2>Example Usage</h2>
  * <pre>{@code
  * // Register UnionDiscoveryClient as a Spring bean, then retrieve merged service instances
  * UnionDiscoveryClient unionDiscoveryClient = applicationContext.getBean(UnionDiscoveryClient.class);
@@ -62,7 +62,7 @@ public final class UnionDiscoveryClient implements DiscoveryClient, ApplicationC
     /**
      * Returns a human-readable description of this {@link DiscoveryClient}.
      *
-     * <h3>Example Usage</h3>
+     * <h4>Example Usage</h4>
      * <pre>{@code
      * String desc = unionDiscoveryClient.description();
      * }</pre>
@@ -78,7 +78,7 @@ public final class UnionDiscoveryClient implements DiscoveryClient, ApplicationC
      * Returns a merged list of {@link ServiceInstance} objects from all registered
      * {@link DiscoveryClient} instances for the given service ID.
      *
-     * <h3>Example Usage</h3>
+     * <h4>Example Usage</h4>
      * <pre>{@code
      * List<ServiceInstance> instances = unionDiscoveryClient.getInstances("test");
      * }</pre>
@@ -101,7 +101,7 @@ public final class UnionDiscoveryClient implements DiscoveryClient, ApplicationC
      * Returns a deduplicated list of service names from all registered {@link DiscoveryClient}
      * instances, preserving insertion order.
      *
-     * <h3>Example Usage</h3>
+     * <h4>Example Usage</h4>
      * <pre>{@code
      * List<String> services = unionDiscoveryClient.getServices();
      * }</pre>
@@ -124,14 +124,14 @@ public final class UnionDiscoveryClient implements DiscoveryClient, ApplicationC
      * {@link CompositeDiscoveryClient} and this instance itself. The list is lazily initialized
      * from the {@link ApplicationContext} on first access and cached for subsequent calls.
      *
-     * <h3>Example Usage</h3>
+     * <h4>Example Usage</h4>
      * <pre>{@code
      * UnionDiscoveryClient unionClient = applicationContext.getBean(UnionDiscoveryClient.class);
      * List<DiscoveryClient> clients = unionClient.getDiscoveryClients();
      * clients.forEach(c -> System.out.println(c.description()));
      * }</pre>
      *
-     * @return an unmodifiable list of {@link DiscoveryClient} instances
+     * @return a list of {@link DiscoveryClient} instances
      */
     public List<DiscoveryClient> getDiscoveryClients() {
         List<DiscoveryClient> discoveryClients = this.discoveryClients;
@@ -143,7 +143,7 @@ public final class UnionDiscoveryClient implements DiscoveryClient, ApplicationC
         for (DiscoveryClient discoveryClient : getSortedBeans(this.context, DiscoveryClient.class)) {
             String className = getClassName(discoveryClient.getClass());
             if (COMPOSITE_DISCOVERY_CLIENT_CLASS_NAME.equals(className) || this.equals(discoveryClient)) {
-                // excludes CompositeDiscoveryClient and self
+                // Exclude CompositeDiscoveryClient and self
                 continue;
             }
             discoveryClients.add(discoveryClient);
@@ -156,7 +156,7 @@ public final class UnionDiscoveryClient implements DiscoveryClient, ApplicationC
      * Returns the order value of this client. This client uses {@code HIGHEST_PRECEDENCE}
      * to ensure it takes priority over other {@link DiscoveryClient} implementations.
      *
-     * <h3>Example Usage</h3>
+     * <h4>Example Usage</h4>
      * <pre>{@code
      * int order = unionDiscoveryClient.getOrder();
      * }</pre>
@@ -172,7 +172,7 @@ public final class UnionDiscoveryClient implements DiscoveryClient, ApplicationC
      * Callback invoked after all singleton beans have been instantiated. Eagerly initializes
      * the internal list of {@link DiscoveryClient} instances.
      *
-     * <h3>Example Usage</h3>
+     * <h4>Example Usage</h4>
      * <pre>{@code
      * // Automatically called by the Spring container after singleton initialization
      * unionDiscoveryClient.afterSingletonsInstantiated();
@@ -186,7 +186,7 @@ public final class UnionDiscoveryClient implements DiscoveryClient, ApplicationC
     /**
      * Clears the cached list of {@link DiscoveryClient} instances when this bean is destroyed.
      *
-     * <h3>Example Usage</h3>
+     * <h4>Example Usage</h4>
      * <pre>{@code
      * // Automatically called by the Spring container on shutdown
      * unionDiscoveryClient.destroy();
@@ -202,7 +202,7 @@ public final class UnionDiscoveryClient implements DiscoveryClient, ApplicationC
     /**
      * Sets the {@link ApplicationContext} used to look up {@link DiscoveryClient} beans.
      *
-     * <h3>Example Usage</h3>
+     * <h4>Example Usage</h4>
      * <pre>{@code
      * // Automatically called by the Spring container
      * unionDiscoveryClient.setApplicationContext(applicationContext);

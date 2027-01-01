@@ -1,3 +1,20 @@
+/*
+ * Licensed to the Apache Software Foundation (ASF) under one or more
+ * contributor license agreements.  See the NOTICE file distributed with
+ * this work for additional information regarding copyright ownership.
+ * The ASF licenses this file to You under the Apache License, Version 2.0
+ * (the "License"); you may not use this file except in compliance with
+ * the License.  You may obtain a copy of the License at
+ *
+ *     http://www.apache.org/licenses/LICENSE-2.0
+ *
+ * Unless required by applicable law or agreed to in writing, software
+ * distributed under the License is distributed on an "AS IS" BASIS,
+ * WITHOUT WARRANTIES OR CONDITIONS OF ANY KIND, either express or implied.
+ * See the License for the specific language governing permissions and
+ * limitations under the License.
+ */
+
 package io.microsphere.spring.cloud.openfeign.components;
 
 import io.microsphere.annotation.Nonnull;
@@ -35,7 +52,7 @@ public abstract class DecoratedFeignComponent<T> implements Refreshable {
     /**
      * Constructs a {@link DecoratedFeignComponent} wrapping the given delegate.
      *
-     * <h3>Example Usage</h3>
+     * <h4>Example Usage</h4>
      * <pre>{@code
      * // Typically invoked via a subclass constructor
      * super(contextId, contextFactory, clientProperties, delegate);
@@ -57,7 +74,7 @@ public abstract class DecoratedFeignComponent<T> implements Refreshable {
      * Returns the current delegate instance, lazily loading it from the context factory
      * if it was previously cleared by a {@link #refresh()} call.
      *
-     * <h3>Example Usage</h3>
+     * <h4>Example Usage</h4>
      * <pre>{@code
      * T component = decoratedFeignComponent.delegate();
      * }</pre>
@@ -80,7 +97,7 @@ public abstract class DecoratedFeignComponent<T> implements Refreshable {
      * Loads a component instance of the given type from the {@link NamedContextFactory},
      * falling back to direct instantiation if the bean is not available.
      *
-     * <h3>Example Usage</h3>
+     * <h4>Example Usage</h4>
      * <pre>{@code
      * Decoder decoder = decoratedFeignComponent.loadInstanceFromContextFactory("my-client", Decoder.class);
      * }</pre>
@@ -99,7 +116,7 @@ public abstract class DecoratedFeignComponent<T> implements Refreshable {
     /**
      * Returns the Feign client context ID associated with this decorated component.
      *
-     * <h3>Example Usage</h3>
+     * <h4>Example Usage</h4>
      * <pre>{@code
      * String id = decoratedFeignComponent.contextId();
      * }</pre>
@@ -115,7 +132,7 @@ public abstract class DecoratedFeignComponent<T> implements Refreshable {
      * Refreshes this component by clearing the delegate, causing the next call to
      * {@link #delegate()} to reload the instance from the context factory.
      *
-     * <h3>Example Usage</h3>
+     * <h4>Example Usage</h4>
      * <pre>{@code
      * decoratedFeignComponent.refresh();
      * }</pre>
@@ -131,7 +148,7 @@ public abstract class DecoratedFeignComponent<T> implements Refreshable {
      * Returns the Feign component type class used to resolve the delegate implementation.
      * Subclasses must implement this to return the appropriate configuration class.
      *
-     * <h3>Example Usage</h3>
+     * <h4>Example Usage</h4>
      * <pre>{@code
      * Class<? extends T> type = decoratedFeignComponent.componentType();
      * }</pre>
@@ -144,7 +161,7 @@ public abstract class DecoratedFeignComponent<T> implements Refreshable {
      * Returns the default {@link FeignClientConfiguration} as defined by the
      * {@link FeignClientProperties#getDefaultConfig()} key.
      *
-     * <h3>Example Usage</h3>
+     * <h4>Example Usage</h4>
      * <pre>{@code
      * FeignClientConfiguration defaultConfig = decoratedFeignComponent.getDefaultConfiguration();
      * }</pre>
@@ -158,7 +175,7 @@ public abstract class DecoratedFeignComponent<T> implements Refreshable {
     /**
      * Returns the {@link FeignClientConfiguration} for the current Feign client context ID.
      *
-     * <h3>Example Usage</h3>
+     * <h4>Example Usage</h4>
      * <pre>{@code
      * FeignClientConfiguration currentConfig = decoratedFeignComponent.getCurrentConfiguration();
      * }</pre>
@@ -173,7 +190,7 @@ public abstract class DecoratedFeignComponent<T> implements Refreshable {
      * Retrieves a value from the {@link FeignClientConfiguration} using the provided function,
      * checking the default configuration first and then the current context configuration.
      *
-     * <h3>Example Usage</h3>
+     * <h4>Example Usage</h4>
      * <pre>{@code
      * Class<Decoder> decoderClass = get(FeignClientConfiguration::getDecoder);
      * }</pre>
@@ -201,7 +218,7 @@ public abstract class DecoratedFeignComponent<T> implements Refreshable {
      * Loads the delegate instance from the {@link NamedContextFactory} using the
      * component type returned by {@link #componentType()}.
      *
-     * <h3>Example Usage</h3>
+     * <h4>Example Usage</h4>
      * <pre>{@code
      * T instance = decoratedFeignComponent.loadInstance();
      * }</pre>
@@ -242,7 +259,7 @@ public abstract class DecoratedFeignComponent<T> implements Refreshable {
      * Factory method to instantiate a {@link DecoratedFeignComponent} subclass by locating
      * the appropriate constructor via reflection.
      *
-     * <h3>Example Usage</h3>
+     * <h4>Example Usage</h4>
      * <pre>{@code
      * DecoratedContract contract = DecoratedFeignComponent.instantiate(
      *     DecoratedContract.class, Contract.class,

@@ -1,3 +1,20 @@
+/*
+ * Licensed to the Apache Software Foundation (ASF) under one or more
+ * contributor license agreements.  See the NOTICE file distributed with
+ * this work for additional information regarding copyright ownership.
+ * The ASF licenses this file to You under the Apache License, Version 2.0
+ * (the "License"); you may not use this file except in compliance with
+ * the License.  You may obtain a copy of the License at
+ *
+ *     http://www.apache.org/licenses/LICENSE-2.0
+ *
+ * Unless required by applicable law or agreed to in writing, software
+ * distributed under the License is distributed on an "AS IS" BASIS,
+ * WITHOUT WARRANTIES OR CONDITIONS OF ANY KIND, either express or implied.
+ * See the License for the specific language governing permissions and
+ * limitations under the License.
+ */
+
 package io.microsphere.spring.cloud.openfeign.components;
 
 import feign.QueryMapEncoder;
@@ -28,7 +45,7 @@ public class DecoratedQueryMapEncoder extends DecoratedFeignComponent<QueryMapEn
     /**
      * Constructs a {@link DecoratedQueryMapEncoder} wrapping the given {@link QueryMapEncoder} delegate.
      *
-     * <h3>Example Usage</h3>
+     * <h4>Example Usage</h4>
      * <pre>{@code
      * DecoratedQueryMapEncoder encoder = new DecoratedQueryMapEncoder(
      *     "my-client", contextFactory, clientProperties, new QueryMapEncoder.Default());
@@ -47,7 +64,7 @@ public class DecoratedQueryMapEncoder extends DecoratedFeignComponent<QueryMapEn
      * Returns the configured {@link QueryMapEncoder} class from {@link FeignClientConfiguration},
      * falling back to {@link PageableSpringQueryMapEncoder} if not configured.
      *
-     * <h3>Example Usage</h3>
+     * <h4>Example Usage</h4>
      * <pre>{@code
      * Class<? extends QueryMapEncoder> type = decoratedQueryMapEncoder.componentType();
      * }</pre>
@@ -71,7 +88,7 @@ public class DecoratedQueryMapEncoder extends DecoratedFeignComponent<QueryMapEn
      * Retrieves the {@link QueryMapEncoder} class from a {@link FeignClientConfiguration}
      * using a {@link MethodHandle} for compatibility across Spring Cloud versions.
      *
-     * <h3>Example Usage</h3>
+     * <h4>Example Usage</h4>
      * <pre>{@code
      * Class<QueryMapEncoder> encoderClass = DecoratedQueryMapEncoder.getQueryMapEncoder(
      *     getQueryMapEncoderMethodHandle, feignClientConfiguration);
@@ -98,7 +115,7 @@ public class DecoratedQueryMapEncoder extends DecoratedFeignComponent<QueryMapEn
      * Encodes the given object into a query parameter map by delegating to the
      * underlying {@link QueryMapEncoder}.
      *
-     * <h3>Example Usage</h3>
+     * <h4>Example Usage</h4>
      * <pre>{@code
      * Map<String, Object> queryParams = decoratedQueryMapEncoder.encode(myQueryObject);
      * }</pre>

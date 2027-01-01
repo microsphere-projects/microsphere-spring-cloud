@@ -31,8 +31,8 @@ import static java.lang.annotation.RetentionPolicy.RUNTIME;
  * {@link org.springframework.context.annotation.Conditional} that only matches when OpenFeign is enabled
  * and the Feign classes are available on the classpath.
  *
- * <h3>Example Usage</h3>
- * <h4>Example 1:</h4> Conditionally enable a configuration class.
+ * <h2>Example Usage</h2>
+ * <h3>Example 1: Conditionally enable a configuration class</h3>
  * <pre>{@code
  * @Configuration
  * @ConditionalOnOpenFeignAvailable
@@ -41,7 +41,7 @@ import static java.lang.annotation.RetentionPolicy.RUNTIME;
  * }
  * }</pre>
  *
- * <h4>Example 2:</h4> Conditionally register a bean.
+ * <h3>Example 2: Conditionally register a bean</h3>
  * <pre>{@code
  * @Bean
  * @ConditionalOnOpenFeignAvailable

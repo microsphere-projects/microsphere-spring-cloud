@@ -66,23 +66,23 @@ import static io.microsphere.util.ClassUtils.getSimpleName;
  *     <li><strong>Named Features:</strong> Defined by mapping a specific feature name to a feature class under a module name.</li>
  * </ul>
  *
- * <h3>Configuration Examples</h3>
+ * <h2>Configuration Examples</h2>
  *
- * <h4>1. Abstract Features</h4>
+ * <h3>1. Abstract Features</h3>
  * <pre>{@code
  * # Defines abstract features for the 'jdbc' module
  * microsphere.spring.cloud.features.abstract.jdbc=org.springframework.jdbc.core.JdbcTemplate,org.springframework.transaction.PlatformTransactionManager
  * }</pre>
  *
- * <h4>2. Named Features</h4>
+ * <h3>2. Named Features</h3>
  * <pre>{@code
  * # Defines a named feature 'rest-template' for the 'web' module
  * microsphere.spring.cloud.features.named.web.rest-template=org.springframework.web.client.RestTemplate
  * }</pre>
  *
- * <h3>Resulting Beans</h3>
+ * <h2>Resulting Beans</h2>
  * For each module found in the configuration, a {@link HasFeatures} bean is registered with the name format:
- * {@code HasFeatures.{module-name}} (e.g., {@code jdbc.features}, {@code web.features}).
+ * {@code {module-name}.features} (e.g., {@code jdbc.features}, {@code web.features}).
  *
  * @author <a href="mailto:mercyblitz@gmail.com">Mercy</a>
  * @see HasFeatures
