@@ -1,3 +1,20 @@
+/*
+ * Licensed to the Apache Software Foundation (ASF) under one or more
+ * contributor license agreements.  See the NOTICE file distributed with
+ * this work for additional information regarding copyright ownership.
+ * The ASF licenses this file to You under the Apache License, Version 2.0
+ * (the "License"); you may not use this file except in compliance with
+ * the License.  You may obtain a copy of the License at
+ *
+ *     http://www.apache.org/licenses/LICENSE-2.0
+ *
+ * Unless required by applicable law or agreed to in writing, software
+ * distributed under the License is distributed on an "AS IS" BASIS,
+ * WITHOUT WARRANTIES OR CONDITIONS OF ANY KIND, either express or implied.
+ * See the License for the specific language governing permissions and
+ * limitations under the License.
+ */
+
 package io.microsphere.spring.cloud.openfeign.components;
 
 import feign.RetryableException;
@@ -17,7 +34,7 @@ public class DecoratedRetryer extends DecoratedFeignComponent<Retryer> implement
     /**
      * Constructs a {@link DecoratedRetryer} wrapping the given {@link Retryer} delegate.
      *
-     * <h3>Example Usage</h3>
+     * <h4>Example Usage</h4>
      * <pre>{@code
      * DecoratedRetryer retryer = new DecoratedRetryer(
      *     "my-client", contextFactory, clientProperties, new Retryer.Default());
@@ -36,7 +53,7 @@ public class DecoratedRetryer extends DecoratedFeignComponent<Retryer> implement
      * Returns the configured {@link Retryer} class from {@link FeignClientConfiguration},
      * falling back to {@link Retryer} if not configured.
      *
-     * <h3>Example Usage</h3>
+     * <h4>Example Usage</h4>
      * <pre>{@code
      * Class<? extends Retryer> type = decoratedRetryer.componentType();
      * }</pre>
@@ -52,7 +69,7 @@ public class DecoratedRetryer extends DecoratedFeignComponent<Retryer> implement
     /**
      * Continues or propagates the retry by delegating to the underlying {@link Retryer}.
      *
-     * <h3>Example Usage</h3>
+     * <h4>Example Usage</h4>
      * <pre>{@code
      * try {
      *     // Feign call
@@ -72,7 +89,7 @@ public class DecoratedRetryer extends DecoratedFeignComponent<Retryer> implement
      * Delegates the continue-or-propagate decision to the given {@link Retryer} if it
      * is not {@code null}.
      *
-     * <h3>Example Usage</h3>
+     * <h4>Example Usage</h4>
      * <pre>{@code
      * DecoratedRetryer.continueOrPropagate(retryerInstance, retryableException);
      * }</pre>
@@ -89,7 +106,7 @@ public class DecoratedRetryer extends DecoratedFeignComponent<Retryer> implement
     /**
      * Returns a clone of the delegate {@link Retryer}.
      *
-     * <h3>Example Usage</h3>
+     * <h4>Example Usage</h4>
      * <pre>{@code
      * Retryer cloned = decoratedRetryer.clone();
      * }</pre>

@@ -39,6 +39,7 @@ import static io.microsphere.spring.cloud.client.discovery.ReactiveDiscoveryClie
 import static io.microsphere.spring.cloud.client.service.util.ServiceInstanceUtilsTest.createDefaultServiceInstance;
 import static org.junit.jupiter.api.Assertions.assertEquals;
 import static org.junit.jupiter.api.Assertions.assertSame;
+import static reactor.core.publisher.Flux.just;
 import static reactor.core.scheduler.Schedulers.immediate;
 import static reactor.core.scheduler.Schedulers.newSingle;
 
@@ -111,7 +112,7 @@ class ReactiveDiscoveryClientAdapterTest {
     }
 
     <T> void assertList(Scheduler scheduler, T... values) throws Exception {
-        Flux<T> flux = Flux.just(values);
+        Flux<T> flux = just(values);
         Disposable disposable = scheduler.schedule(() -> {
             List<T> list = toList(flux);
             assertEquals(ofList(values), list);

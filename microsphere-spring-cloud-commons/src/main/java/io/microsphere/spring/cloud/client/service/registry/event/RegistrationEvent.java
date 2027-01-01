@@ -20,12 +20,12 @@ import io.microsphere.annotation.Nonnull;
 import org.springframework.cloud.client.serviceregistry.Registration;
 import org.springframework.cloud.client.serviceregistry.ServiceRegistry;
 import org.springframework.context.ApplicationEvent;
-import org.springframework.util.Assert;
 
 import static io.microsphere.spring.cloud.client.service.registry.event.RegistrationEvent.Type.DEREGISTERED;
 import static io.microsphere.spring.cloud.client.service.registry.event.RegistrationEvent.Type.PRE_DEREGISTERED;
 import static io.microsphere.spring.cloud.client.service.registry.event.RegistrationEvent.Type.PRE_REGISTERED;
 import static io.microsphere.spring.cloud.client.service.registry.event.RegistrationEvent.Type.REGISTERED;
+import static org.springframework.util.Assert.notNull;
 
 /**
  * The Spring event for {@link ServiceRegistry}
@@ -45,7 +45,7 @@ public abstract class RegistrationEvent extends ApplicationEvent {
     /**
      * Create a new {@link RegistrationEvent} with the given {@link ServiceRegistry} and {@link Registration}.
      *
-     * <h3>Example Usage</h3>
+     * <h4>Example Usage</h4>
      * <pre>{@code
      * ServiceRegistry<Registration> registry = ...;
      * Registration registration = ...;
@@ -58,7 +58,7 @@ public abstract class RegistrationEvent extends ApplicationEvent {
      */
     public RegistrationEvent(ServiceRegistry<Registration> registry, Registration source) {
         super(source);
-        Assert.notNull(registry, "The 'registry' must not be null");
+        notNull(registry, "The 'registry' must not be null");
         this.registry = registry;
     }
 
@@ -96,7 +96,7 @@ public abstract class RegistrationEvent extends ApplicationEvent {
      * Current event is raised before the {@link #getRegistration() registration} is
      * {@link ServiceRegistry#register(Registration) registered}.
      *
-     * @return <code>true</code> if pre-registered
+     * @return {@code true} if pre-registered
      */
     public final boolean isPreRegistered() {
         return getType() == PRE_REGISTERED;
@@ -106,7 +106,7 @@ public abstract class RegistrationEvent extends ApplicationEvent {
      * Current event is raised after the {@link #getRegistration() registration} is
      * {@link ServiceRegistry#register(Registration) registered}.
      *
-     * @return <code>true</code> if registered
+     * @return {@code true} if registered
      */
     public final boolean isRegistered() {
         return getType() == REGISTERED;
@@ -116,7 +116,7 @@ public abstract class RegistrationEvent extends ApplicationEvent {
      * Current event is raised before the {@link #getRegistration() registration} is
      * {@link ServiceRegistry#deregister(Registration) deregistered}.
      *
-     * @return <code>true</code> if pre-deregistered
+     * @return {@code true} if pre-deregistered
      */
     public final boolean isPreDeregistered() {
         return getType() == PRE_DEREGISTERED;
@@ -126,7 +126,7 @@ public abstract class RegistrationEvent extends ApplicationEvent {
      * Current event is raised after the {@link #getRegistration() registration} is
      * {@link ServiceRegistry#deregister(Registration) deregistered}.
      *
-     * @return <code>true</code> if deregistered
+     * @return {@code true} if deregistered
      */
     public final boolean isDeregistered() {
         return getType() == DEREGISTERED;
@@ -142,7 +142,7 @@ public abstract class RegistrationEvent extends ApplicationEvent {
     /**
      * The {@link Type} of the {@link RegistrationEvent}
      */
-    public static enum Type {
+    public enum Type {
 
         /**
          * The {@link RegistrationPreRegisteredEvent}

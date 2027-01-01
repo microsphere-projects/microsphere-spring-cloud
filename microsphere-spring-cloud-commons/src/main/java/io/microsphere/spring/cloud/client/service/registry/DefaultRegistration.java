@@ -25,10 +25,11 @@ import org.springframework.cloud.client.serviceregistry.Registration;
  * This class extends {@link DefaultServiceInstance} and implements the {@link Registration} interface,
  * providing a concrete registration mechanism for services in the Spring Cloud registry.
  *
- * <h3>Example Usage</h3>
+ * <h2>Example Usage</h2>
  * <pre>{@code
  * // Create a default service instance registration
  * Registration registration = new DefaultRegistration(
+ *     "my-service-1",
  *     "my-service",
  *     "localhost",
  *     8080,

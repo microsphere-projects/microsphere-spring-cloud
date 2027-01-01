@@ -1,3 +1,20 @@
+/*
+ * Licensed to the Apache Software Foundation (ASF) under one or more
+ * contributor license agreements.  See the NOTICE file distributed with
+ * this work for additional information regarding copyright ownership.
+ * The ASF licenses this file to You under the Apache License, Version 2.0
+ * (the "License"); you may not use this file except in compliance with
+ * the License.  You may obtain a copy of the License at
+ *
+ *     http://www.apache.org/licenses/LICENSE-2.0
+ *
+ * Unless required by applicable law or agreed to in writing, software
+ * distributed under the License is distributed on an "AS IS" BASIS,
+ * WITHOUT WARRANTIES OR CONDITIONS OF ANY KIND, either express or implied.
+ * See the License for the specific language governing permissions and
+ * limitations under the License.
+ */
+
 package io.microsphere.spring.cloud.client.service.registry;
 
 import org.springframework.cloud.client.serviceregistry.Registration;
@@ -29,7 +46,7 @@ public class MultipleServiceRegistry implements ServiceRegistry<MultipleRegistra
     private final Map<String, ServiceRegistry> registriesMap;
 
     /**
-     * Spring Bean Name -> Registration.class
+     * The mapping from Spring bean name to {@link Registration} class
      */
     private final Map<String, Class<? extends Registration>> beanNameToRegistrationTypesMap;
 
@@ -42,7 +59,7 @@ public class MultipleServiceRegistry implements ServiceRegistry<MultipleRegistra
      * to {@link ServiceRegistry} instances. Each registry is mapped to its corresponding
      * {@link Registration} type.
      *
-     * <h3>Example Usage</h3>
+     * <h4>Example Usage</h4>
      * <pre>{@code
      * ServiceRegistry<DefaultRegistration> simpleRegistry = new InMemoryServiceRegistry();
      * MultipleServiceRegistry registry =
@@ -72,7 +89,7 @@ public class MultipleServiceRegistry implements ServiceRegistry<MultipleRegistra
      * Registers the given {@link MultipleRegistration} by delegating to each underlying
      * {@link ServiceRegistry} with the corresponding specific {@link Registration}.
      *
-     * <h3>Example Usage</h3>
+     * <h4>Example Usage</h4>
      * <pre>{@code
      * MultipleServiceRegistry registry = new MultipleServiceRegistry(registriesMap);
      * MultipleRegistration registration = new MultipleRegistration(registrations);
@@ -90,7 +107,7 @@ public class MultipleServiceRegistry implements ServiceRegistry<MultipleRegistra
      * Deregisters the given {@link MultipleRegistration} by delegating to each underlying
      * {@link ServiceRegistry} with the corresponding specific {@link Registration}.
      *
-     * <h3>Example Usage</h3>
+     * <h4>Example Usage</h4>
      * <pre>{@code
      * MultipleServiceRegistry registry = new MultipleServiceRegistry(registriesMap);
      * MultipleRegistration registration = new MultipleRegistration(registrations);
@@ -108,7 +125,7 @@ public class MultipleServiceRegistry implements ServiceRegistry<MultipleRegistra
     /**
      * Closes all underlying {@link ServiceRegistry} instances.
      *
-     * <h3>Example Usage</h3>
+     * <h4>Example Usage</h4>
      * <pre>{@code
      * MultipleServiceRegistry registry = new MultipleServiceRegistry(registriesMap);
      * registry.close();
@@ -123,7 +140,7 @@ public class MultipleServiceRegistry implements ServiceRegistry<MultipleRegistra
      * Sets the status of the given {@link MultipleRegistration} by delegating to each
      * underlying {@link ServiceRegistry} with the corresponding specific {@link Registration}.
      *
-     * <h3>Example Usage</h3>
+     * <h4>Example Usage</h4>
      * <pre>{@code
      * MultipleServiceRegistry registry = new MultipleServiceRegistry(registriesMap);
      * registry.register(registration);
@@ -156,7 +173,7 @@ public class MultipleServiceRegistry implements ServiceRegistry<MultipleRegistra
      * Retrieves the status of the given {@link MultipleRegistration} from the default
      * {@link ServiceRegistry}.
      *
-     * <h3>Example Usage</h3>
+     * <h4>Example Usage</h4>
      * <pre>{@code
      * MultipleServiceRegistry registry = new MultipleServiceRegistry(registriesMap);
      * registry.register(registration);
@@ -180,7 +197,7 @@ public class MultipleServiceRegistry implements ServiceRegistry<MultipleRegistra
      * using generic type resolution. Falls back to {@code SpringFactoriesLoader} when the
      * generic type resolves to {@link Registration} itself.
      *
-     * <h3>Example Usage</h3>
+     * <h4>Example Usage</h4>
      * <pre>{@code
      * Class<? extends Registration> regClass =
      *     MultipleServiceRegistry.getRegistrationClass(NacosServiceRegistry.class);
@@ -196,8 +213,8 @@ public class MultipleServiceRegistry implements ServiceRegistry<MultipleRegistra
                 .getGeneric(0)
                 .resolve();
 
-        if (Registration.class.equals(registrationClass)) { // If the class is not the subclass of Registration
-            // The configured class will try to be loaded based on SpringFactoriesLoader
+        if (Registration.class.equals(registrationClass)) {
+            // No specific Registration subclass was resolved, fall back to SpringFactoriesLoader
             ClassLoader classLoader = serviceRegistryClass.getClassLoader();
             List<String> registrationClassNames;
 

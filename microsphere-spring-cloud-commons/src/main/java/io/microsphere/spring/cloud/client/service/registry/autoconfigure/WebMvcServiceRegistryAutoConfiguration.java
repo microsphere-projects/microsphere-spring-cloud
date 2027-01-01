@@ -67,7 +67,7 @@ public class WebMvcServiceRegistryAutoConfiguration extends WebServiceRegistryAu
      * Returns the servlet context path configured via the {@code server.servlet.context-path}
      * property for Spring WebMVC applications.
      *
-     * <h3>Example Usage</h3>
+     * <h4>Example Usage</h4>
      * <pre>{@code
      * // With server.servlet.context-path=/api
      * String contextPath = config.getContextPath(); // returns "/api"
@@ -85,7 +85,7 @@ public class WebMvcServiceRegistryAutoConfiguration extends WebServiceRegistryAu
      * registration metadata. A mapping is excluded if it corresponds to a built-in
      * Spring {@link Filter} registration or a {@link DispatcherServletRegistrationBean} mapping.
      *
-     * <h3>Example Usage</h3>
+     * <h4>Example Usage</h4>
      * <pre>{@code
      * boolean excluded = config.isExcludedMapping(mapping, new String[]{"/*"});
      * // returns true if the mapping matches a built-in filter or DispatcherServlet

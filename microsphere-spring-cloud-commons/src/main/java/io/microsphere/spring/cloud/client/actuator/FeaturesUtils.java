@@ -38,7 +38,7 @@ public abstract class FeaturesUtils implements Utils {
 
     /**
      * Gets the configuration property name for abstract features of the specified module.
-     * <h3>Example Usage</h3>
+     * <h4>Example Usage</h4>
      * <pre>{@code
      * // For module name "jdbc"
      * String propertyName = getAbstractFeaturePropertyName("jdbc");
@@ -54,7 +54,7 @@ public abstract class FeaturesUtils implements Utils {
 
     /**
      * Gets the configuration property name for a named feature of the specified module.
-     * <h3>Example Usage</h3>
+     * <h4>Example Usage</h4>
      * <pre>{@code
      * // For module name "web" and feature name "rest-template"
      * String propertyName = getNamedFeaturePropertyName("web", "rest-template");
@@ -71,7 +71,7 @@ public abstract class FeaturesUtils implements Utils {
 
     /**
      * Gets the bean name for {@link HasFeatures} of the specified module.
-     * <h3>Example Usage</h3>
+     * <h4>Example Usage</h4>
      * <pre>{@code
      * // For module name "jdbc"
      * String beanName = getHasFeaturesBeanName("jdbc");
@@ -87,7 +87,7 @@ public abstract class FeaturesUtils implements Utils {
 
     /**
      * Gets the qualified feature name for a named feature of the specified module.
-     * <h3>Example Usage</h3>
+     * <h4>Example Usage</h4>
      * <pre>{@code
      * // For module name "web" and feature name "rest-template"
      * String qualifiedName = getQualifierFeatureName("web", "rest-template");

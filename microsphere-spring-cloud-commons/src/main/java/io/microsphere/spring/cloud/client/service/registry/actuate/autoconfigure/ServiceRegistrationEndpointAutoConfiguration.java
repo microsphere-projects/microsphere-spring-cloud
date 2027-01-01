@@ -34,7 +34,7 @@ import static io.microsphere.spring.cloud.client.service.registry.constants.Serv
 /**
  * Microsphere {@link Endpoint @Endpoints} Auto-Configuration for Service Registration
  *
- * @author <a href="mailto:mercyblitz@gmail.com">Mercy<a/>
+ * @author <a href="mailto:mercyblitz@gmail.com">Mercy</a>
  * @see Endpoint
  * @since 1.0.0
  */

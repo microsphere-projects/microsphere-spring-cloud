@@ -35,7 +35,7 @@ import static io.microsphere.logging.LoggerFactory.getLogger;
 import static io.microsphere.spring.cloud.client.service.util.ServiceInstanceUtils.attachMetadata;
 
 /**
- * Auto-Configuration class for {@link ServiceRegistry ServiceRegistry} on the Spring WebMVC Application
+ * Auto-Configuration class for {@link ServiceRegistry ServiceRegistry} on the Spring Web Application
  *
  * @author <a href="mailto:mercyblitz@gmail.com">Mercy</a>
  * @since 1.0.0
@@ -51,7 +51,7 @@ public abstract class WebServiceRegistryAutoConfiguration implements Application
      * Handles {@link WebEndpointMappingsReadyEvent} by attaching web endpoint mapping metadata
      * to all available {@link Registration} instances.
      *
-     * <h3>Example Usage</h3>
+     * <h4>Example Usage</h4>
      * <pre>{@code
      * // This listener is invoked automatically by the Spring event system:
      * // When WebEndpointMappingsReadyEvent is published, metadata is attached
@@ -91,25 +91,25 @@ public abstract class WebServiceRegistryAutoConfiguration implements Application
     /**
      * Get the context path of the Spring Web Application
      *
-     * @return context path
+     * @return the context path
      */
     protected abstract String getContextPath();
 
     /**
-     * Is excluded mapping
+     * Checks whether the given mapping should be excluded
      *
      * @param mapping  {@link WebEndpointMapping}
      * @param patterns patterns
-     * @return if excluded mapping, return <code>true</code>, or <code>false</code>
+     * @return {@code true} if the mapping is excluded, {@code false} otherwise
      */
     protected abstract boolean isExcludedMapping(WebEndpointMapping mapping, String[] patterns);
 
     /**
-     * Is actuator {@link WebEndpointMapping}
+     * Checks whether the given mapping is an actuator {@link WebEndpointMapping}
      *
      * @param mapping  {@link WebEndpointMapping}
      * @param patterns patterns
-     * @return if actuator {@link WebEndpointMapping}, return <code>true</code>, or <code>false</code>
+     * @return {@code true} if the mapping is an actuator mapping, {@code false} otherwise
      */
     protected boolean isActuatorWebEndpointMapping(WebEndpointMapping mapping, String[] patterns) {
         for (String pattern : patterns) {

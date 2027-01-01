@@ -31,7 +31,7 @@ import org.springframework.mock.env.MockEnvironment;
 import static io.microsphere.collection.Sets.ofSet;
 
 /**
- * {@link TomcatDynamicConfigurationListener} Testt
+ * {@link TomcatDynamicConfigurationListener} Test
  *
  * @author <a href="mailto:mercyblitz@gmail.com">Mercy</a>
  * @see TomcatDynamicConfigurationListener
