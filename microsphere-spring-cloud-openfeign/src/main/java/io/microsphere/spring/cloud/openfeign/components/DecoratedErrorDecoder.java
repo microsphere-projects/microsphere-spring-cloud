@@ -1,3 +1,20 @@
+/*
+ * Licensed to the Apache Software Foundation (ASF) under one or more
+ * contributor license agreements.  See the NOTICE file distributed with
+ * this work for additional information regarding copyright ownership.
+ * The ASF licenses this file to You under the Apache License, Version 2.0
+ * (the "License"); you may not use this file except in compliance with
+ * the License.  You may obtain a copy of the License at
+ *
+ *     http://www.apache.org/licenses/LICENSE-2.0
+ *
+ * Unless required by applicable law or agreed to in writing, software
+ * distributed under the License is distributed on an "AS IS" BASIS,
+ * WITHOUT WARRANTIES OR CONDITIONS OF ANY KIND, either express or implied.
+ * See the License for the specific language governing permissions and
+ * limitations under the License.
+ */
+
 package io.microsphere.spring.cloud.openfeign.components;
 
 import feign.Response;
@@ -17,7 +34,7 @@ public class DecoratedErrorDecoder extends DecoratedFeignComponent<ErrorDecoder>
     /**
      * Constructs a {@link DecoratedErrorDecoder} wrapping the given {@link ErrorDecoder} delegate.
      *
-     * <h3>Example Usage</h3>
+     * <h4>Example Usage</h4>
      * <pre>{@code
      * DecoratedErrorDecoder decoder = new DecoratedErrorDecoder(
      *     "my-client", contextFactory, clientProperties, new ErrorDecoder.Default());
@@ -36,7 +53,7 @@ public class DecoratedErrorDecoder extends DecoratedFeignComponent<ErrorDecoder>
      * Returns the configured {@link ErrorDecoder} class from {@link FeignClientConfiguration},
      * falling back to {@link ErrorDecoder.Default} if not configured.
      *
-     * <h3>Example Usage</h3>
+     * <h4>Example Usage</h4>
      * <pre>{@code
      * Class<? extends ErrorDecoder> type = decoratedErrorDecoder.componentType();
      * }</pre>
@@ -52,7 +69,7 @@ public class DecoratedErrorDecoder extends DecoratedFeignComponent<ErrorDecoder>
     /**
      * Decodes an error response by delegating to the underlying {@link ErrorDecoder}.
      *
-     * <h3>Example Usage</h3>
+     * <h4>Example Usage</h4>
      * <pre>{@code
      * Exception ex = decoratedErrorDecoder.decode("MyClient#myMethod()", response);
      * }</pre>

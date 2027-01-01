@@ -62,7 +62,7 @@ public class TomcatFaultToleranceAutoConfiguration {
     public static final String TOMCAT_PROPERTY_PREFIX = FAULT_TOLERANCE_PROPERTY_NAME_PREFIX + "tomcat";
 
     /**
-     * The property name to Tomcat's fault-tolerance enabled or not: "microsphere.spring.cloud.fault-tolerance.tomcat.enabled"
+     * The property name for enabling Tomcat fault tolerance: "microsphere.spring.cloud.fault-tolerance.tomcat.enabled"
      */
     @ConfigurationProperty(
             type = boolean.class,

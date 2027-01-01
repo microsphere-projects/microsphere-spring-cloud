@@ -19,7 +19,7 @@ package io.microsphere.spring.cloud.client.condition;
 /**
  * {@link io.microsphere.spring.cloud.client.condition.ConditionalOnFeaturesEnabled} Test
  *
- * @author <a href="mailto:mercyblitz@gmail.com">Mercy<a/>
+ * @author <a href="mailto:mercyblitz@gmail.com">Mercy</a>
  * @see io.microsphere.spring.cloud.client.condition.ConditionalOnFeaturesEnabled
  * @since 1.0.0
  */

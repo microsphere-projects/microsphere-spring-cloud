@@ -41,7 +41,7 @@ public interface CommonsPropertyConstants extends SpringCloudPropertyConstants {
     String MICROSPHERE_SPRING_CLOUD_WEB_MVC_PROPERTY_NAME_PREFIX = MICROSPHERE_SPRING_CLOUD_PROPERTY_NAME_PREFIX + "web.mvc.";
 
     /**
-     * The property name for Multiple Service Registry Enabled Feature : "microsphere.spring.cloud.multiple-registration.enabled"
+     * The property name for Multiple Registration Enabled Feature : "microsphere.spring.cloud.multiple-registration.enabled"
      */
     @ConfigurationProperty(
             type = boolean.class,
@@ -51,7 +51,7 @@ public interface CommonsPropertyConstants extends SpringCloudPropertyConstants {
     String MULTIPLE_REGISTRATION_ENABLED_PROPERTY_NAME = MICROSPHERE_SPRING_CLOUD_PROPERTY_NAME_PREFIX + "multiple-registration." + ENABLED_PROPERTY_NAME;
 
     /**
-     * The property name for Default Service Registry Type : "microsphere.spring.cloud.default-registration.type"
+     * The property name for Default Registration Type : "microsphere.spring.cloud.default-registration.type"
      */
     @ConfigurationProperty(
             type = Class.class,
@@ -69,7 +69,7 @@ public interface CommonsPropertyConstants extends SpringCloudPropertyConstants {
     String MULTIPLE_REGISTRATION_DEFAULT_REGISTRY_PROPERTY_NAME = MICROSPHERE_SPRING_CLOUD_PROPERTY_NAME_PREFIX + "default-service-registry.type";
 
     /**
-     * The property name for Composite Service Registry Enabled Feature : "microsphere.spring.cloud.composite-registration.enabled"
+     * The property name for Composite Registration Enabled Feature : "microsphere.spring.cloud.composite-registration.enabled"
      */
     @ConfigurationProperty(
             type = boolean.class,

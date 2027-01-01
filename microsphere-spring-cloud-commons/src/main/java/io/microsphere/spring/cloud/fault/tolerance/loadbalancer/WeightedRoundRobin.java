@@ -1,12 +1,29 @@
+/*
+ * Licensed to the Apache Software Foundation (ASF) under one or more
+ * contributor license agreements.  See the NOTICE file distributed with
+ * this work for additional information regarding copyright ownership.
+ * The ASF licenses this file to You under the Apache License, Version 2.0
+ * (the "License"); you may not use this file except in compliance with
+ * the License.  You may obtain a copy of the License at
+ *
+ *     http://www.apache.org/licenses/LICENSE-2.0
+ *
+ * Unless required by applicable law or agreed to in writing, software
+ * distributed under the License is distributed on an "AS IS" BASIS,
+ * WITHOUT WARRANTIES OR CONDITIONS OF ANY KIND, either express or implied.
+ * See the License for the specific language governing permissions and
+ * limitations under the License.
+ */
+
 package io.microsphere.spring.cloud.fault.tolerance.loadbalancer;
 
 import java.util.StringJoiner;
 import java.util.concurrent.atomic.LongAdder;
 
 /**
- * Weighed Round-Robin
+ * Weighted Round-Robin
  *
- * @author <a href="mailto:mercyblitz@gmail.com">Mercy<a/>
+ * @author <a href="mailto:mercyblitz@gmail.com">Mercy</a>
  * @since 1.0.0
  */
 public class WeightedRoundRobin {
@@ -22,7 +39,7 @@ public class WeightedRoundRobin {
     /**
      * Create a new {@link WeightedRoundRobin} instance with the given identifier.
      *
-     * <h3>Example Usage</h3>
+     * <h4>Example Usage</h4>
      * <pre>{@code
      * WeightedRoundRobin wrr = new WeightedRoundRobin("server-1");
      * wrr.setWeight(5);
@@ -37,7 +54,7 @@ public class WeightedRoundRobin {
     /**
      * Get the unique identifier for this {@link WeightedRoundRobin} entry.
      *
-     * <h3>Example Usage</h3>
+     * <h4>Example Usage</h4>
      * <pre>{@code
      * WeightedRoundRobin wrr = new WeightedRoundRobin("server-1");
      * String id = wrr.getId(); // "server-1"
@@ -52,7 +69,7 @@ public class WeightedRoundRobin {
     /**
      * Get the current weight of this {@link WeightedRoundRobin} entry.
      *
-     * <h3>Example Usage</h3>
+     * <h4>Example Usage</h4>
      * <pre>{@code
      * WeightedRoundRobin wrr = new WeightedRoundRobin("server-1");
      * wrr.setWeight(5);
@@ -68,7 +85,7 @@ public class WeightedRoundRobin {
     /**
      * Set the weight for this {@link WeightedRoundRobin} entry and reset the current counter.
      *
-     * <h3>Example Usage</h3>
+     * <h4>Example Usage</h4>
      * <pre>{@code
      * WeightedRoundRobin wrr = new WeightedRoundRobin("server-1");
      * wrr.setWeight(10);
@@ -85,7 +102,7 @@ public class WeightedRoundRobin {
      * Increase the current counter by the weight value and return the updated value.
      * Used during weighted round-robin selection to accumulate the weight for this entry.
      *
-     * <h3>Example Usage</h3>
+     * <h4>Example Usage</h4>
      * <pre>{@code
      * WeightedRoundRobin wrr = new WeightedRoundRobin("server-1");
      * wrr.setWeight(5);
@@ -104,7 +121,7 @@ public class WeightedRoundRobin {
      * Subtract the total weight from the current counter after this entry has been selected.
      * This is part of the weighted round-robin algorithm to reduce the selected entry's counter.
      *
-     * <h3>Example Usage</h3>
+     * <h4>Example Usage</h4>
      * <pre>{@code
      * WeightedRoundRobin wrr = new WeightedRoundRobin("server-1");
      * wrr.setWeight(5);
@@ -121,7 +138,7 @@ public class WeightedRoundRobin {
     /**
      * Get the timestamp of the last update to this {@link WeightedRoundRobin} entry.
      *
-     * <h3>Example Usage</h3>
+     * <h4>Example Usage</h4>
      * <pre>{@code
      * WeightedRoundRobin wrr = new WeightedRoundRobin("server-1");
      * wrr.setLastUpdate(System.currentTimeMillis());
@@ -137,7 +154,7 @@ public class WeightedRoundRobin {
     /**
      * Set the timestamp of the last update to this {@link WeightedRoundRobin} entry.
      *
-     * <h3>Example Usage</h3>
+     * <h4>Example Usage</h4>
      * <pre>{@code
      * WeightedRoundRobin wrr = new WeightedRoundRobin("server-1");
      * wrr.setLastUpdate(System.currentTimeMillis());
@@ -153,7 +170,7 @@ public class WeightedRoundRobin {
      * Returns a string representation of this {@link WeightedRoundRobin} including
      * its id, weight, current counter, and last update timestamp.
      *
-     * <h3>Example Usage</h3>
+     * <h4>Example Usage</h4>
      * <pre>{@code
      * WeightedRoundRobin wrr = new WeightedRoundRobin("server-1");
      * wrr.setWeight(5);

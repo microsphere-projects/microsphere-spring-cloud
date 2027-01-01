@@ -1,3 +1,20 @@
+/*
+ * Licensed to the Apache Software Foundation (ASF) under one or more
+ * contributor license agreements.  See the NOTICE file distributed with
+ * this work for additional information regarding copyright ownership.
+ * The ASF licenses this file to You under the Apache License, Version 2.0
+ * (the "License"); you may not use this file except in compliance with
+ * the License.  You may obtain a copy of the License at
+ *
+ *     http://www.apache.org/licenses/LICENSE-2.0
+ *
+ * Unless required by applicable law or agreed to in writing, software
+ * distributed under the License is distributed on an "AS IS" BASIS,
+ * WITHOUT WARRANTIES OR CONDITIONS OF ANY KIND, either express or implied.
+ * See the License for the specific language governing permissions and
+ * limitations under the License.
+ */
+
 package io.microsphere.spring.cloud.client.service.registry.endpoint;
 
 import io.microsphere.logging.Logger;
@@ -18,7 +35,7 @@ import static io.microsphere.spring.cloud.commons.constants.CommonsPropertyConst
 /**
  * Abstract Endpoint for Service Registration
  *
- * @author <a href="mailto:mercyblitz@gmail.com">Mercy<a/>
+ * @author <a href="mailto:mercyblitz@gmail.com">Mercy</a>
  * @since 1.0.0
  */
 public abstract class AbstractServiceRegistrationEndpoint implements SmartInitializingSingleton, ApplicationListener<WebServerInitializedEvent> {
@@ -52,7 +69,7 @@ public abstract class AbstractServiceRegistrationEndpoint implements SmartInitia
      * <p>Initializes the {@link Registration}, {@link ServiceRegistry}, and
      * {@link AbstractAutoServiceRegistration} from available bean providers.
      *
-     * <h3>Example Usage</h3>
+     * <h4>Example Usage</h4>
      * <pre>{@code
      * // Called automatically by the Spring container after all singletons are instantiated.
      * // Ensures registration, serviceRegistry, and serviceRegistration fields are populated.
@@ -70,7 +87,7 @@ public abstract class AbstractServiceRegistrationEndpoint implements SmartInitia
      * <p>Captures the web server port and detects the running state of the
      * {@link AbstractAutoServiceRegistration}.
      *
-     * <h3>Example Usage</h3>
+     * <h4>Example Usage</h4>
      * <pre>{@code
      * // Called automatically when the embedded web server has been initialized.
      * // After this event, the port and running state are available.
@@ -88,7 +105,7 @@ public abstract class AbstractServiceRegistrationEndpoint implements SmartInitia
     /**
      * Detects whether the given {@link AbstractAutoServiceRegistration} is currently running.
      *
-     * <h3>Example Usage</h3>
+     * <h4>Example Usage</h4>
      * <pre>{@code
      * boolean running = AbstractServiceRegistrationEndpoint.detectRunning(serviceRegistration);
      * }</pre>
@@ -103,7 +120,7 @@ public abstract class AbstractServiceRegistrationEndpoint implements SmartInitia
     /**
      * Returns whether the service registration is currently running.
      *
-     * <h3>Example Usage</h3>
+     * <h4>Example Usage</h4>
      * <pre>{@code
      * if (endpoint.isRunning()) {
      *     // service is registered and running
@@ -119,7 +136,7 @@ public abstract class AbstractServiceRegistrationEndpoint implements SmartInitia
     /**
      * Sets the running state of the service registration.
      *
-     * <h3>Example Usage</h3>
+     * <h4>Example Usage</h4>
      * <pre>{@code
      * endpoint.setRunning(true);  // mark service as running
      * endpoint.setRunning(false); // mark service as stopped

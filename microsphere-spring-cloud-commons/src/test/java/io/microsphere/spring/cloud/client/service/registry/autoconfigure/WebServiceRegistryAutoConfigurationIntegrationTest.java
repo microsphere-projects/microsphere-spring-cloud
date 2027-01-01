@@ -33,6 +33,7 @@ import static io.microsphere.collection.Lists.ofList;
 import static io.microsphere.spring.cloud.client.service.registry.constants.InstanceConstants.WEB_CONTEXT_PATH_METADATA_NAME;
 import static io.microsphere.spring.cloud.client.service.registry.constants.InstanceConstants.WEB_MAPPINGS_METADATA_NAME;
 import static io.microsphere.spring.cloud.client.service.util.ServiceInstanceUtils.getWebEndpointMappings;
+import static io.microsphere.spring.web.metadata.WebEndpointMapping.webmvc;
 import static org.junit.jupiter.api.Assertions.assertEquals;
 import static org.junit.jupiter.api.Assertions.assertNotNull;
 import static org.junit.jupiter.api.Assertions.assertTrue;
@@ -75,8 +76,7 @@ abstract class WebServiceRegistryAutoConfigurationIntegrationTest {
     @Test
     @LoggingLevelsTest(levels = "ERROR")
     void testExcludeMappings() {
-        WebEndpointMapping webEndpointMapping = WebEndpointMapping
-                .webmvc()
+        WebEndpointMapping webEndpointMapping = webmvc()
                 .endpoint(this)
                 .methods(GET)
                 .pattern("/actuator/test")

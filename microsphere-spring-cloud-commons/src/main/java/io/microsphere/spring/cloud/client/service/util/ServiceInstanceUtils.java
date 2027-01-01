@@ -70,7 +70,7 @@ public class ServiceInstanceUtils extends BaseUtils {
      * The web endpoint mappings are serialized as JSON and stored in the service instance's
      * metadata under the {@link io.microsphere.spring.cloud.client.service.registry.constants.InstanceConstants#WEB_MAPPINGS_METADATA_NAME} key.
      *
-     * <h3>Example Usage</h3>
+     * <h4>Example Usage</h4>
      * <pre>{@code
      * ServiceInstance serviceInstance = new DefaultServiceInstance("id", "service", "localhost", 8080, false);
      * Collection<WebEndpointMapping> mappings = new ArrayList<>();
@@ -137,7 +137,7 @@ public class ServiceInstanceUtils extends BaseUtils {
     }
 
     /**
-     * Alternative method of {@link ServiceInstance#getUri()} with the better performance
+     * An alternative to {@link ServiceInstance#getUri()} with better performance
      *
      * @param serviceInstance {@link ServiceInstance}
      * @return {@link URI} instance
@@ -168,7 +168,7 @@ public class ServiceInstanceUtils extends BaseUtils {
      * @param serviceInstance {@link ServiceInstance}
      * @param metadataName    metadataName
      * @param metadataValue   metadata value
-     * @return the previous value associated with <code>metadataName</code> if found, <code>null</code> otherwise
+     * @return the previous value associated with {@code metadataName} if found, {@code null} otherwise
      */
     public static String setMetadata(ServiceInstance serviceInstance, String metadataName, String metadataValue) {
         Map<String, String> metadata = serviceInstance.getMetadata();
@@ -180,7 +180,7 @@ public class ServiceInstanceUtils extends BaseUtils {
      *
      * @param serviceInstance {@link ServiceInstance}
      * @param metadataName    metadataName
-     * @return the value associated with <code>metadataName</code> if found, <code>null</code> otherwise
+     * @return the value associated with {@code metadataName} if found, {@code null} otherwise
      */
     public static String removeMetadata(ServiceInstance serviceInstance, String metadataName) {
         Map<String, String> metadata = serviceInstance.getMetadata();

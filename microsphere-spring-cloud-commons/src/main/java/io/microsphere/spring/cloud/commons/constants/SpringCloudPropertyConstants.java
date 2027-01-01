@@ -61,7 +61,7 @@ public interface SpringCloudPropertyConstants {
     /**
      * The property name for enabling Spring Cloud Features : "spring.cloud.features.enabled"
      *
-     * @see CommonsClientAutoConfiguration.ActuatorConfiguration
+     * @see CommonsClientAutoConfiguration
      */
     @ConfigurationProperty(
             type = boolean.class,

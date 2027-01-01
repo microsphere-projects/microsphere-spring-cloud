@@ -22,7 +22,7 @@ import feign.Capability;
 import feign.Feign;
 import io.microsphere.spring.boot.test.AutoConfigurationTest;
 import io.microsphere.spring.cloud.openfeign.autorefresh.AutoRefreshCapabilityCustomizer;
-import io.microsphere.spring.cloud.openfeign.autorefresh.EnableFeignAutoRefresh;
+import io.microsphere.spring.cloud.openfeign.autorefresh.EnableFeignAutoRefresh.Marker;
 import io.microsphere.spring.cloud.openfeign.autorefresh.FeignComponentRegistry;
 import org.springframework.boot.context.properties.EnableConfigurationProperties;
 import org.springframework.boot.test.context.SpringBootTest;
@@ -42,7 +42,7 @@ import static org.springframework.boot.test.context.SpringBootTest.WebEnvironmen
  */
 @SpringBootTest(
         classes = {
-                EnableFeignAutoRefresh.Marker.class,
+                Marker.class,
                 FeignClientAutoRefreshAutoConfigurationTest.class
         },
         webEnvironment = NONE
