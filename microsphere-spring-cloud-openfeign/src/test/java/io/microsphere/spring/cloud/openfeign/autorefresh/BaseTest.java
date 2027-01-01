@@ -1,9 +1,25 @@
+/*
+ * Licensed to the Apache Software Foundation (ASF) under one or more
+ * contributor license agreements.  See the NOTICE file distributed with
+ * this work for additional information regarding copyright ownership.
+ * The ASF licenses this file to You under the Apache License, Version 2.0
+ * (the "License"); you may not use this file except in compliance with
+ * the License.  You may obtain a copy of the License at
+ *
+ *     http://www.apache.org/licenses/LICENSE-2.0
+ *
+ * Unless required by applicable law or agreed to in writing, software
+ * distributed under the License is distributed on an "AS IS" BASIS,
+ * WITHOUT WARRANTIES OR CONDITIONS OF ANY KIND, either express or implied.
+ * See the License for the specific language governing permissions and
+ * limitations under the License.
+ */
+
 package io.microsphere.spring.cloud.openfeign.autorefresh;
 
 import io.microsphere.logging.Logger;
 import io.microsphere.spring.cloud.openfeign.BaseClient;
 import io.microsphere.spring.cloud.openfeign.FeignComponentAssert;
-import io.microsphere.spring.cloud.openfeign.ObservableFeignInvocationHandler;
 import org.junit.jupiter.api.Test;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.cloud.context.environment.EnvironmentChangeEvent;
@@ -22,6 +38,8 @@ import java.util.Set;
 
 import static io.microsphere.collection.MapUtils.newHashMap;
 import static io.microsphere.logging.LoggerFactory.getLogger;
+import static io.microsphere.spring.cloud.openfeign.ObservableFeignInvocationHandler.componentAssert;
+import static io.microsphere.spring.cloud.openfeign.ObservableFeignInvocationHandler.expectComponentClass;
 import static java.util.Collections.singleton;
 
 /**
@@ -82,16 +100,16 @@ public abstract class BaseTest<T> {
 
     @Test
     protected void testInternal() {
-        ObservableFeignInvocationHandler.componentAssert = loadFeignComponentAssert();
+        componentAssert = loadFeignComponentAssert();
 
-        ObservableFeignInvocationHandler.expectComponentClass = beforeTestComponentClass();
+        expectComponentClass = beforeTestComponentClass();
         try {
             this.client.echo("hello", "1.0");
         } catch (Exception ignored) {
         }
         replaceConfig();
 
-        ObservableFeignInvocationHandler.expectComponentClass = afterTestComponent();
+        expectComponentClass = afterTestComponent();
         try {
             this.client.echo("world", "1.0");
         } catch (Exception ignored) {

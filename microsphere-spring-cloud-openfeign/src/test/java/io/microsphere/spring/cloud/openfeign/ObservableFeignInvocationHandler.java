@@ -1,19 +1,37 @@
+/*
+ * Licensed to the Apache Software Foundation (ASF) under one or more
+ * contributor license agreements.  See the NOTICE file distributed with
+ * this work for additional information regarding copyright ownership.
+ * The ASF licenses this file to You under the Apache License, Version 2.0
+ * (the "License"); you may not use this file except in compliance with
+ * the License.  You may obtain a copy of the License at
+ *
+ *     http://www.apache.org/licenses/LICENSE-2.0
+ *
+ * Unless required by applicable law or agreed to in writing, software
+ * distributed under the License is distributed on an "AS IS" BASIS,
+ * WITHOUT WARRANTIES OR CONDITIONS OF ANY KIND, either express or implied.
+ * See the License for the specific language governing permissions and
+ * limitations under the License.
+ */
+
 package io.microsphere.spring.cloud.openfeign;
 
-import feign.InvocationHandlerFactory;
+import feign.InvocationHandlerFactory.MethodHandler;
 import feign.ResponseHandler;
 import feign.Target;
 import io.microsphere.logging.Logger;
-import org.springframework.util.Assert;
 
 import java.lang.reflect.InvocationHandler;
 import java.lang.reflect.Method;
-import java.lang.reflect.Proxy;
 import java.util.Map;
 
 import static feign.Util.checkNotNull;
 import static io.microsphere.logging.LoggerFactory.getLogger;
 import static io.microsphere.reflect.FieldUtils.getFieldValue;
+import static java.lang.String.format;
+import static java.lang.reflect.Proxy.getInvocationHandler;
+import static org.springframework.util.Assert.isTrue;
 import static org.springframework.util.ClassUtils.isPresent;
 
 /**
@@ -27,9 +45,9 @@ public class ObservableFeignInvocationHandler implements InvocationHandler {
     public static Class expectComponentClass;
 
     private final Target target;
-    private final Map<Method, InvocationHandlerFactory.MethodHandler> dispatch;
+    private final Map<Method, MethodHandler> dispatch;
 
-    ObservableFeignInvocationHandler(Target target, Map<Method, InvocationHandlerFactory.MethodHandler> dispatch) {
+    ObservableFeignInvocationHandler(Target target, Map<Method, MethodHandler> dispatch) {
         this.target = checkNotNull(target, "target");
         this.dispatch = checkNotNull(dispatch, "dispatch for %s", target);
     }
@@ -39,7 +57,7 @@ public class ObservableFeignInvocationHandler implements InvocationHandler {
         if ("equals".equals(method.getName())) {
             try {
                 Object otherHandler =
-                        args.length > 0 && args[0] != null ? Proxy.getInvocationHandler(args[0]) : null;
+                        args.length > 0 && args[0] != null ? getInvocationHandler(args[0]) : null;
                 return equals(otherHandler);
             } catch (IllegalArgumentException e) {
                 return false;
@@ -50,25 +68,25 @@ public class ObservableFeignInvocationHandler implements InvocationHandler {
             return toString();
         } else if (!dispatch.containsKey(method)) {
             throw new UnsupportedOperationException(
-                    String.format("Method \"%s\" should not be called", method.getName()));
+                    format("Method \"%s\" should not be called", method.getName()));
         }
 
-        InvocationHandlerFactory.MethodHandler methodHandler = dispatch.get(method);
+        MethodHandler methodHandler = dispatch.get(method);
         Object methodHandlerConfiguration = loadMethodHandlerConfiguration(methodHandler);
         ResponseHandler responseHandler = loadResponseHandler(methodHandler);
-        Assert.isTrue(componentAssert.expect(methodHandlerConfiguration, responseHandler, expectComponentClass), "unexpected component");
+        isTrue(componentAssert.expect(methodHandlerConfiguration, responseHandler, expectComponentClass), "unexpected component");
         log.info("component validation is True");
         return dispatch.get(method).invoke(args);
     }
 
-    protected Object loadMethodHandlerConfiguration(InvocationHandlerFactory.MethodHandler methodHandler) throws Exception {
+    protected Object loadMethodHandlerConfiguration(MethodHandler methodHandler) throws Exception {
         if (isPresent("feign.MethodHandlerConfiguration", ObservableFeignInvocationHandler.class.getClassLoader())) {
             return getFieldValue(true, methodHandler, "methodHandlerConfiguration");
         }
         return methodHandler;
     }
 
-    protected ResponseHandler loadResponseHandler(InvocationHandlerFactory.MethodHandler methodHandler) throws Exception {
+    protected ResponseHandler loadResponseHandler(MethodHandler methodHandler) throws Exception {
         return getFieldValue(true, methodHandler, "responseHandler");
     }
 

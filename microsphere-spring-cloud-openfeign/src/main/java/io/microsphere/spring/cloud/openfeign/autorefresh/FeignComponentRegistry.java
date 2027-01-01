@@ -1,3 +1,20 @@
+/*
+ * Licensed to the Apache Software Foundation (ASF) under one or more
+ * contributor license agreements.  See the NOTICE file distributed with
+ * this work for additional information regarding copyright ownership.
+ * The ASF licenses this file to You under the Apache License, Version 2.0
+ * (the "License"); you may not use this file except in compliance with
+ * the License.  You may obtain a copy of the License at
+ *
+ *     http://www.apache.org/licenses/LICENSE-2.0
+ *
+ * Unless required by applicable law or agreed to in writing, software
+ * distributed under the License is distributed on an "AS IS" BASIS,
+ * WITHOUT WARRANTIES OR CONDITIONS OF ANY KIND, either express or implied.
+ * See the License for the specific language governing permissions and
+ * limitations under the License.
+ */
+
 package io.microsphere.spring.cloud.openfeign.autorefresh;
 
 import feign.Contract;
@@ -63,7 +80,7 @@ public class FeignComponentRegistry {
     /**
      * Returns the Feign component class corresponding to the given configuration key.
      *
-     * <h3>Example Usage</h3>
+     * <h4>Example Usage</h4>
      * <pre>{@code
      * Class<?> componentClass = FeignComponentRegistry.getComponentClass("retryer");
      * // returns Retryer.class
@@ -84,7 +101,7 @@ public class FeignComponentRegistry {
      * Normalizes a configuration key by stripping array index suffixes and converting
      * to dashed form.
      *
-     * <h3>Example Usage</h3>
+     * <h4>Example Usage</h4>
      * <pre>{@code
      * String normalized = FeignComponentRegistry.normalizeConfig("requestInterceptors[0]");
      * // returns "request-interceptors"
@@ -102,7 +119,7 @@ public class FeignComponentRegistry {
      * Constructs a {@link FeignComponentRegistry} with the given default client name
      * and {@link BeanFactory}.
      *
-     * <h3>Example Usage</h3>
+     * <h4>Example Usage</h4>
      * <pre>{@code
      * FeignComponentRegistry registry = new FeignComponentRegistry("default", beanFactory);
      * }</pre>
@@ -118,7 +135,7 @@ public class FeignComponentRegistry {
     /**
      * Registers a list of {@link Refreshable} components for the specified Feign client.
      *
-     * <h3>Example Usage</h3>
+     * <h4>Example Usage</h4>
      * <pre>{@code
      * List<Refreshable> components = List.of(decoratedContract, decoratedDecoder);
      * registry.register("my-client", components);
@@ -138,7 +155,7 @@ public class FeignComponentRegistry {
     /**
      * Registers a single {@link Refreshable} component for the specified Feign client.
      *
-     * <h3>Example Usage</h3>
+     * <h4>Example Usage</h4>
      * <pre>{@code
      * registry.register("my-client", decoratedContract);
      * }</pre>
@@ -154,7 +171,7 @@ public class FeignComponentRegistry {
      * Registers a {@link RequestInterceptor} for the specified Feign client. Interceptors
      * are collected into a {@link CompositedRequestInterceptor} per client.
      *
-     * <h3>Example Usage</h3>
+     * <h4>Example Usage</h4>
      * <pre>{@code
      * RequestInterceptor interceptor = template -> template.header("X-Custom", "value");
      * RequestInterceptor result = registry.registerRequestInterceptor("my-client", interceptor);
@@ -178,7 +195,7 @@ public class FeignComponentRegistry {
     /**
      * Refreshes the Feign components for the specified client whose configurations have changed.
      *
-     * <h3>Example Usage</h3>
+     * <h4>Example Usage</h4>
      * <pre>{@code
      * registry.refresh("my-client", "retryer", "decoder");
      * }</pre>
@@ -195,7 +212,7 @@ public class FeignComponentRegistry {
      * configuration keys. If the default client configuration changed, all registered
      * components are refreshed.
      *
-     * <h3>Example Usage</h3>
+     * <h4>Example Usage</h4>
      * <pre>{@code
      * Set<String> changed = Set.of("my-client.retryer", "my-client.decoder");
      * registry.refresh("my-client", changed);
@@ -218,7 +235,7 @@ public class FeignComponentRegistry {
         }
 
         if (defaultClientName.equals(clientName)) {
-            //default configs changed, need refresh all
+            // Refresh all components when the default configuration changed
             refreshableComponents.values().stream()
                     .flatMap(List::stream)
                     .filter(component -> isComponentPresent(component, effectiveComponents))
@@ -247,7 +264,7 @@ public class FeignComponentRegistry {
      * Checks whether the given {@link Refreshable} component's class is assignable from
      * any of the effective component classes.
      *
-     * <h3>Example Usage</h3>
+     * <h4>Example Usage</h4>
      * <pre>{@code
      * boolean present = FeignComponentRegistry.isComponentPresent(
      *     refreshableComponent, List.of(Retryer.class, Decoder.class));
@@ -264,7 +281,7 @@ public class FeignComponentRegistry {
     /**
      * Checks whether the given class is assignable from any of the effective component classes.
      *
-     * <h3>Example Usage</h3>
+     * <h4>Example Usage</h4>
      * <pre>{@code
      * boolean present = FeignComponentRegistry.isComponentClassPresent(
      *     DecoratedRetryer.class, List.of(Retryer.class));

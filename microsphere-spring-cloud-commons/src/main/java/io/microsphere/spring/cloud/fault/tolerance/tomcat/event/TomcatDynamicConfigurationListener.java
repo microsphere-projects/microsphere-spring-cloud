@@ -33,7 +33,6 @@ import org.springframework.util.unit.DataSize;
 import java.time.Duration;
 import java.util.Map;
 import java.util.Set;
-import java.util.stream.Collectors;
 
 import static io.microsphere.logging.LoggerFactory.getLogger;
 import static io.microsphere.spring.beans.BeanUtils.isBeanPresent;
@@ -41,6 +40,7 @@ import static io.microsphere.spring.boot.context.properties.bind.util.BindUtils.
 import static io.microsphere.spring.core.env.EnvironmentUtils.getProperties;
 import static io.microsphere.spring.core.env.PropertySourcesUtils.getSubProperties;
 import static io.microsphere.util.Configurer.configure;
+import static java.util.stream.Collectors.toSet;
 
 /**
  * An {@link ApplicationListener} of {@link EnvironmentChangeEvent} to change
@@ -72,7 +72,7 @@ public class TomcatDynamicConfigurationListener implements ApplicationListener<E
      * the given {@link TomcatWebServer} when {@link EnvironmentChangeEvent EnvironmentChangeEvents}
      * are published.
      *
-     * <h3>Example Usage</h3>
+     * <h4>Example Usage</h4>
      * <pre>{@code
      * TomcatWebServer tomcatWebServer = ...;
      * ServerProperties serverProperties = ...;
@@ -107,7 +107,7 @@ public class TomcatDynamicConfigurationListener implements ApplicationListener<E
      * Handles an {@link EnvironmentChangeEvent} by reconfiguring the Tomcat connector
      * if any server-related properties have changed.
      *
-     * <h3>Example Usage</h3>
+     * <h4>Example Usage</h4>
      * <pre>{@code
      * // Automatically invoked by Spring when an EnvironmentChangeEvent is published.
      * // Reconfigures Tomcat settings such as thread pool size, connection timeout, etc.
@@ -145,7 +145,7 @@ public class TomcatDynamicConfigurationListener implements ApplicationListener<E
     }
 
     private Set<String> filterServerPropertyNames(EnvironmentChangeEvent event) {
-        return event.getKeys().stream().filter(this::isServerPropertyName).collect(Collectors.toSet());
+        return event.getKeys().stream().filter(this::isServerPropertyName).collect(toSet());
     }
 
     private boolean isServerPropertyName(String propertyName) {
@@ -186,7 +186,7 @@ public class TomcatDynamicConfigurationListener implements ApplicationListener<E
      * Configure the Tomcat {@link AbstractProtocol} settings such as thread pool sizes,
      * accept count, connection timeout, and max connections from the refreshed {@link ServerProperties}.
      *
-     * <h3>Example Usage</h3>
+     * <h4>Example Usage</h4>
      * <pre>{@code
      * ServerProperties refreshedProperties = ...;
      * ProtocolHandler protocolHandler = connector.getProtocolHandler();
@@ -206,14 +206,14 @@ public class TomcatDynamicConfigurationListener implements ApplicationListener<E
 
             AbstractProtocol protocol = (AbstractProtocol) protocolHandler;
 
-            // Thread Pool code size
+            // Thread pool core size
             configure("Tomcat thread pool's core size")
                     .value(refreshableTomcatProperties.getThreads()::getMinSpare)
                     .on(this::isPositive)
                     .compare(currentTomcatProperties.getThreads()::getMinSpare)
                     .apply(protocol::setMinSpareThreads);
 
-            // Thread Pool max size
+            // Thread pool max size
             configure("Tomcat thread pool's max size")
                     .value(refreshableTomcatProperties.getThreads()::getMax)
                     .on(this::isPositive)
@@ -248,7 +248,7 @@ public class TomcatDynamicConfigurationListener implements ApplicationListener<E
      * Configure the Tomcat {@link AbstractHttp11Protocol} settings such as max HTTP header size,
      * max swallow size, and max HTTP form POST size from the refreshed {@link ServerProperties}.
      *
-     * <h3>Example Usage</h3>
+     * <h4>Example Usage</h4>
      * <pre>{@code
      * ServerProperties refreshedProperties = ...;
      * Connector connector = tomcatWebServer.getTomcat().getConnector();
@@ -305,7 +305,7 @@ public class TomcatDynamicConfigurationListener implements ApplicationListener<E
     /**
      * Check whether the given integer value is positive (greater than zero).
      *
-     * <h3>Example Usage</h3>
+     * <h4>Example Usage</h4>
      * <pre>{@code
      * boolean result = listener.isPositive(10);  // true
      * boolean result2 = listener.isPositive(0);  // false

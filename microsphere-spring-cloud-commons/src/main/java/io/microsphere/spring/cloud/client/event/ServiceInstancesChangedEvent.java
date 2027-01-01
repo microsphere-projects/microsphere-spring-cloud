@@ -31,13 +31,14 @@ import static org.springframework.util.Assert.notEmpty;
  * changed.
  *
  * @author <a href="mailto:mercyblitz@gmail.com">Mercy</a>
+ * @since 1.0.0
  */
 public class ServiceInstancesChangedEvent extends ApplicationEvent {
 
     private final List<ServiceInstance> serviceInstances;
 
     /**
-     * Current event has been processed or not. Typically, Spring Event was based on sync
+     * Whether the current event has been processed. Typically, Spring events are based on a synchronous
      * {@link ApplicationEventMulticaster}
      *
      * @see SimpleApplicationEventMulticaster
@@ -47,7 +48,7 @@ public class ServiceInstancesChangedEvent extends ApplicationEvent {
     /**
      * @param serviceName      The name of service that was changed
      * @param serviceInstances all {@link ServiceInstance service instances}
-     * @throws IllegalArgumentException if source is null.
+     * @throws IllegalArgumentException if {@code serviceInstances} is null or empty.
      */
     public ServiceInstancesChangedEvent(String serviceName,
                                         List<ServiceInstance> serviceInstances) {
@@ -71,7 +72,7 @@ public class ServiceInstancesChangedEvent extends ApplicationEvent {
     }
 
     /**
-     * Mark current event being processed.
+     * Marks the current event as processed.
      */
     public void processed() {
         processed = true;
@@ -80,7 +81,7 @@ public class ServiceInstancesChangedEvent extends ApplicationEvent {
     /**
      * Current event has been processed or not.
      *
-     * @return if processed, return <code>true</code>, or <code>false</code>
+     * @return {@code true} if processed, {@code false} otherwise
      */
     public boolean isProcessed() {
         return processed;

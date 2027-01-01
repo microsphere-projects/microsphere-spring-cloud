@@ -26,7 +26,7 @@ import static io.microsphere.constants.SymbolConstants.DOT;
 import static io.microsphere.spring.cloud.commons.constants.CommonsPropertyConstants.MICROSPHERE_SPRING_CLOUD_PROPERTY_NAME_PREFIX;
 
 /**
- * The constants for Open Feign
+ * The constants for OpenFeign
  *
  * @author <a href="mailto:mercyblitz@gmail.com">Mercy</a>
  * @see feign.Feign

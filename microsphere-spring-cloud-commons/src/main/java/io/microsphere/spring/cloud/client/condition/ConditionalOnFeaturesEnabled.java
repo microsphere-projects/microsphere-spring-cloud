@@ -36,7 +36,7 @@ import static java.lang.annotation.RetentionPolicy.RUNTIME;
  * {@link FeaturesEndpoint @FeaturesEndpoint} enabled.
  *
  * @author <a href="mailto:mercyblitz@gmail.com">Mercy</a>
- * @see CommonsClientAutoConfiguration.ActuatorConfiguration
+ * @see CommonsClientAutoConfiguration
  * @see FeaturesEndpoint
  * @see HasFeatures
  * @see CommonsPropertyConstants#FEATURES_ENABLED_PROPERTY_NAME

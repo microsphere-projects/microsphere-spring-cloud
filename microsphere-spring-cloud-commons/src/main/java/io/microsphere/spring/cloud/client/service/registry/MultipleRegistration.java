@@ -1,3 +1,20 @@
+/*
+ * Licensed to the Apache Software Foundation (ASF) under one or more
+ * contributor license agreements.  See the NOTICE file distributed with
+ * this work for additional information regarding copyright ownership.
+ * The ASF licenses this file to You under the Apache License, Version 2.0
+ * (the "License"); you may not use this file except in compliance with
+ * the License.  You may obtain a copy of the License at
+ *
+ *     http://www.apache.org/licenses/LICENSE-2.0
+ *
+ * Unless required by applicable law or agreed to in writing, software
+ * distributed under the License is distributed on an "AS IS" BASIS,
+ * WITHOUT WARRANTIES OR CONDITIONS OF ANY KIND, either express or implied.
+ * See the License for the specific language governing permissions and
+ * limitations under the License.
+ */
+
 package io.microsphere.spring.cloud.client.service.registry;
 
 import org.springframework.cloud.client.serviceregistry.Registration;
@@ -34,7 +51,7 @@ public class MultipleRegistration implements Registration {
      * {@link Registration} instances. The last registration in the collection becomes
      * the default registration.
      *
-     * <h3>Example Usage</h3>
+     * <h4>Example Usage</h4>
      * <pre>{@code
      * DefaultRegistration registration = new DefaultRegistration();
      * registration.setServiceId("test-service");
@@ -46,7 +63,7 @@ public class MultipleRegistration implements Registration {
      */
     public MultipleRegistration(Collection<Registration> registrations) {
         assertNotEmpty(registrations, () -> "registrations cannot be empty");
-        //init map
+        // Initialize the mapping from Registration type to Registration instance
         for (Registration registration : registrations) {
             Class<? extends Registration> clazz = (Class) ultimateTargetClass(registration);
             @SuppressWarnings("unchecked")
@@ -60,7 +77,7 @@ public class MultipleRegistration implements Registration {
     /**
      * Returns the instance ID from the default {@link Registration}.
      *
-     * <h3>Example Usage</h3>
+     * <h4>Example Usage</h4>
      * <pre>{@code
      * MultipleRegistration multipleRegistration = new MultipleRegistration(registrations);
      * String instanceId = multipleRegistration.getInstanceId();
@@ -76,7 +93,7 @@ public class MultipleRegistration implements Registration {
     /**
      * Returns the service ID from the default {@link Registration}.
      *
-     * <h3>Example Usage</h3>
+     * <h4>Example Usage</h4>
      * <pre>{@code
      * MultipleRegistration multipleRegistration = new MultipleRegistration(registrations);
      * String serviceId = multipleRegistration.getServiceId();
@@ -92,7 +109,7 @@ public class MultipleRegistration implements Registration {
     /**
      * Returns the host from the default {@link Registration}.
      *
-     * <h3>Example Usage</h3>
+     * <h4>Example Usage</h4>
      * <pre>{@code
      * MultipleRegistration multipleRegistration = new MultipleRegistration(registrations);
      * String host = multipleRegistration.getHost();
@@ -108,7 +125,7 @@ public class MultipleRegistration implements Registration {
     /**
      * Returns the port from the default {@link Registration}.
      *
-     * <h3>Example Usage</h3>
+     * <h4>Example Usage</h4>
      * <pre>{@code
      * MultipleRegistration multipleRegistration = new MultipleRegistration(registrations);
      * int port = multipleRegistration.getPort();
@@ -124,7 +141,7 @@ public class MultipleRegistration implements Registration {
     /**
      * Returns whether the default {@link Registration} is secure.
      *
-     * <h3>Example Usage</h3>
+     * <h4>Example Usage</h4>
      * <pre>{@code
      * MultipleRegistration multipleRegistration = new MultipleRegistration(registrations);
      * boolean secure = multipleRegistration.isSecure();
@@ -140,7 +157,7 @@ public class MultipleRegistration implements Registration {
     /**
      * Returns the {@link URI} from the default {@link Registration}.
      *
-     * <h3>Example Usage</h3>
+     * <h4>Example Usage</h4>
      * <pre>{@code
      * MultipleRegistration multipleRegistration = new MultipleRegistration(registrations);
      * URI uri = multipleRegistration.getUri();
@@ -157,7 +174,7 @@ public class MultipleRegistration implements Registration {
      * Returns the aggregated {@link RegistrationMetaData} that synchronizes metadata
      * across all underlying {@link Registration} instances.
      *
-     * <h3>Example Usage</h3>
+     * <h4>Example Usage</h4>
      * <pre>{@code
      * MultipleRegistration multipleRegistration = new MultipleRegistration(registrations);
      * Map<String, String> metadata = multipleRegistration.getMetadata();
@@ -174,7 +191,7 @@ public class MultipleRegistration implements Registration {
      * Returns the default {@link Registration} instance, which is the last registration
      * provided during construction.
      *
-     * <h3>Example Usage</h3>
+     * <h4>Example Usage</h4>
      * <pre>{@code
      * MultipleRegistration multipleRegistration = new MultipleRegistration(registrations);
      * Registration defaultReg = multipleRegistration.getDefaultRegistration();
@@ -190,7 +207,7 @@ public class MultipleRegistration implements Registration {
      * Retrieves a specific {@link Registration} by its class type. If the specified
      * class is {@link Registration} itself, returns this {@link MultipleRegistration}.
      *
-     * <h3>Example Usage</h3>
+     * <h4>Example Usage</h4>
      * <pre>{@code
      * MultipleRegistration multipleRegistration = new MultipleRegistration(registrations);
      * DefaultRegistration specific = multipleRegistration.special(DefaultRegistration.class);

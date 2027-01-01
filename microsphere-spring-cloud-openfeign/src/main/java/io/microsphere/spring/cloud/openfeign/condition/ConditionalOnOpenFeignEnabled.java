@@ -33,9 +33,9 @@ import static java.lang.annotation.RetentionPolicy.RUNTIME;
  * This is a composed annotation that acts as a shortcut for
  * {@code @ConditionalOnProperty(name = "microsphere.spring.cloud.openfeign.enabled", matchIfMissing = true)}.
  *
- * <h3>Example Usage</h3>
+ * <h2>Example Usage</h2>
  *
- * <h4>Example 1:</h4> Conditionally enable a configuration class.
+ * <h3>Example 1: Conditionally enable a configuration class</h3>
  * <pre>{@code
  * @Configuration
  * @ConditionalOnOpenFeignEnabled
@@ -44,7 +44,7 @@ import static java.lang.annotation.RetentionPolicy.RUNTIME;
  * }
  * }</pre>
  *
- * <h4>Example 2:</h4> Conditionally register a bean.
+ * <h3>Example 2: Conditionally register a bean</h3>
  * <pre>{@code
  * @Bean
  * @ConditionalOnOpenFeignEnabled
@@ -53,7 +53,10 @@ import static java.lang.annotation.RetentionPolicy.RUNTIME;
  * }
  * }</pre>
  *
+ * @author <a href="mailto:mercyblitz@gmail.com">Mercy</a>
  * @see ConditionalOnProperty
+ * @see ConditionalOnOpenFeignAvailable
+ * @since 1.0.0
  */
 @Retention(RUNTIME)
 @Target({TYPE, METHOD})

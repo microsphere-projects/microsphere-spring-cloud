@@ -34,7 +34,7 @@ public class RegistrationPreDeregisteredEvent extends RegistrationEvent {
      * Create a new {@link RegistrationPreDeregisteredEvent} indicating that a
      * {@link Registration} is about to be deregistered from the {@link ServiceRegistry}.
      *
-     * <h3>Example Usage</h3>
+     * <h4>Example Usage</h4>
      * <pre>{@code
      * ServiceRegistry<Registration> registry = ...;
      * Registration registration = ...;
@@ -52,7 +52,7 @@ public class RegistrationPreDeregisteredEvent extends RegistrationEvent {
     /**
      * Returns the {@link Type} of this event, which is always {@link Type#PRE_DEREGISTERED}.
      *
-     * <h3>Example Usage</h3>
+     * <h4>Example Usage</h4>
      * <pre>{@code
      * RegistrationPreDeregisteredEvent event = ...;
      * RegistrationEvent.Type type = event.getType();

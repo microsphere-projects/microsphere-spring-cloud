@@ -1,3 +1,20 @@
+/*
+ * Licensed to the Apache Software Foundation (ASF) under one or more
+ * contributor license agreements.  See the NOTICE file distributed with
+ * this work for additional information regarding copyright ownership.
+ * The ASF licenses this file to You under the Apache License, Version 2.0
+ * (the "License"); you may not use this file except in compliance with
+ * the License.  You may obtain a copy of the License at
+ *
+ *     http://www.apache.org/licenses/LICENSE-2.0
+ *
+ * Unless required by applicable law or agreed to in writing, software
+ * distributed under the License is distributed on an "AS IS" BASIS,
+ * WITHOUT WARRANTIES OR CONDITIONS OF ANY KIND, either express or implied.
+ * See the License for the specific language governing permissions and
+ * limitations under the License.
+ */
+
 package io.microsphere.spring.cloud.openfeign.components;
 
 import feign.RequestInterceptor;
@@ -36,7 +53,7 @@ public class CompositedRequestInterceptor implements RequestInterceptor, Refresh
     /**
      * Constructs a {@link CompositedRequestInterceptor} for the specified Feign client context.
      *
-     * <h3>Example Usage</h3>
+     * <h4>Example Usage</h4>
      * <pre>{@code
      * CompositedRequestInterceptor interceptor =
      *     new CompositedRequestInterceptor("my-client", beanFactory);
@@ -53,7 +70,7 @@ public class CompositedRequestInterceptor implements RequestInterceptor, Refresh
     /**
      * Returns an unmodifiable view of the registered {@link RequestInterceptor} instances.
      *
-     * <h3>Example Usage</h3>
+     * <h4>Example Usage</h4>
      * <pre>{@code
      * Set<RequestInterceptor> interceptors = compositedInterceptor.getRequestInterceptors();
      * }</pre>
@@ -67,7 +84,7 @@ public class CompositedRequestInterceptor implements RequestInterceptor, Refresh
     /**
      * Applies all registered {@link RequestInterceptor} instances to the given
      * {@link RequestTemplate} in order.
-     * <h3>Example Usage</h3>
+     * <h4>Example Usage</h4>
      * <pre>{@code
      * RequestTemplate template = new RequestTemplate();
      * compositedInterceptor.apply(template);
@@ -86,7 +103,7 @@ public class CompositedRequestInterceptor implements RequestInterceptor, Refresh
      * Adds a {@link RequestInterceptor} to this composite. Returns {@code true} if this
      * is the first interceptor added (i.e., the composite was previously empty).
      *
-     * <h3>Example Usage</h3>
+     * <h4>Example Usage</h4>
      * <pre>{@code
      * boolean wasFirst = compositedInterceptor.addRequestInterceptor(
      *     template -> template.header("Authorization", "Bearer token"));
@@ -112,7 +129,7 @@ public class CompositedRequestInterceptor implements RequestInterceptor, Refresh
      * {@link FeignClientProperties} configuration for request interceptors, default
      * headers, and default query parameters.
      *
-     * <h3>Example Usage</h3>
+     * <h4>Example Usage</h4>
      * <pre>{@code
      * compositedInterceptor.refresh();
      * }</pre>
@@ -121,7 +138,7 @@ public class CompositedRequestInterceptor implements RequestInterceptor, Refresh
     public void refresh() {
         FeignClientProperties properties = getOrInstantiate(FeignClientProperties.class);
         Set<Class<RequestInterceptor>> interceptors = newHashSet();
-        //headers
+        // Default headers and query parameters
         Map<String, Collection<String>> headers = newHashMap();
         Map<String, Collection<String>> params = newHashMap();
 
@@ -170,7 +187,7 @@ public class CompositedRequestInterceptor implements RequestInterceptor, Refresh
      * Adds all elements from the source collection (obtained via the supplier) into the
      * target collection if the source is not empty.
      *
-     * <h3>Example Usage</h3>
+     * <h4>Example Usage</h4>
      * <pre>{@code
      * Collection<String> target = new ArrayList<>();
      * addAll(() -> List.of("a", "b"), target);
@@ -191,7 +208,7 @@ public class CompositedRequestInterceptor implements RequestInterceptor, Refresh
      * Retrieves a bean of the given type from the {@link BeanFactory}, falling back to
      * instantiation via the default constructor if the bean is not available.
      *
-     * <h3>Example Usage</h3>
+     * <h4>Example Usage</h4>
      * <pre>{@code
      * FeignClientProperties properties = getOrInstantiate(FeignClientProperties.class);
      * }</pre>
@@ -209,7 +226,7 @@ public class CompositedRequestInterceptor implements RequestInterceptor, Refresh
      * Puts all entries from the source map (obtained via the supplier) into the target
      * map if the source is not empty, without overwriting existing keys.
      *
-     * <h3>Example Usage</h3>
+     * <h4>Example Usage</h4>
      * <pre>{@code
      * Map<String, String> target = newHashMap();
      * putIfAbsent(() -> Map.of("key", "value"), target);

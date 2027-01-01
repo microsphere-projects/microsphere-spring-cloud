@@ -1,3 +1,20 @@
+/*
+ * Licensed to the Apache Software Foundation (ASF) under one or more
+ * contributor license agreements.  See the NOTICE file distributed with
+ * this work for additional information regarding copyright ownership.
+ * The ASF licenses this file to You under the Apache License, Version 2.0
+ * (the "License"); you may not use this file except in compliance with
+ * the License.  You may obtain a copy of the License at
+ *
+ *     http://www.apache.org/licenses/LICENSE-2.0
+ *
+ * Unless required by applicable law or agreed to in writing, software
+ * distributed under the License is distributed on an "AS IS" BASIS,
+ * WITHOUT WARRANTIES OR CONDITIONS OF ANY KIND, either express or implied.
+ * See the License for the specific language governing permissions and
+ * limitations under the License.
+ */
+
 package io.microsphere.spring.cloud.openfeign.autorefresh;
 
 import feign.Capability;
@@ -41,7 +58,7 @@ public class AutoRefreshCapability implements Capability, ApplicationContextAwar
     /**
      * Constructs an {@link AutoRefreshCapability} with the required dependencies.
      *
-     * <h3>Example Usage</h3>
+     * <h4>Example Usage</h4>
      * <pre>{@code
      * AutoRefreshCapability capability = new AutoRefreshCapability(
      *     clientProperties, contextFactory, componentRegistry);
@@ -63,7 +80,7 @@ public class AutoRefreshCapability implements Capability, ApplicationContextAwar
      * Sets the {@link ApplicationContext} and extracts the Feign client context ID
      * from the {@code spring.cloud.openfeign.client.name} property.
      *
-     * <h3>Example Usage</h3>
+     * <h4>Example Usage</h4>
      * <pre>{@code
      * AutoRefreshCapability capability = new AutoRefreshCapability(props, factory, registry);
      * capability.setApplicationContext(applicationContext);
@@ -81,7 +98,7 @@ public class AutoRefreshCapability implements Capability, ApplicationContextAwar
      * Enriches the given {@link Retryer} by wrapping it in a {@link DecoratedRetryer}
      * that supports auto-refresh on configuration changes.
      *
-     * <h3>Example Usage</h3>
+     * <h4>Example Usage</h4>
      * <pre>{@code
      * Retryer original = new Retryer.Default();
      * Retryer enriched = capability.enrich(original);
@@ -106,7 +123,7 @@ public class AutoRefreshCapability implements Capability, ApplicationContextAwar
      * Enriches the given {@link Contract} by wrapping it in a {@link DecoratedContract}
      * that supports auto-refresh on configuration changes.
      *
-     * <h3>Example Usage</h3>
+     * <h4>Example Usage</h4>
      * <pre>{@code
      * Contract original = new Contract.Default();
      * Contract enriched = capability.enrich(original);
@@ -131,7 +148,7 @@ public class AutoRefreshCapability implements Capability, ApplicationContextAwar
      * Enriches the given {@link Decoder} by wrapping it in a {@link DecoratedDecoder}
      * that supports auto-refresh on configuration changes.
      *
-     * <h3>Example Usage</h3>
+     * <h4>Example Usage</h4>
      * <pre>{@code
      * Decoder original = new Decoder.Default();
      * Decoder enriched = capability.enrich(original);
@@ -156,7 +173,7 @@ public class AutoRefreshCapability implements Capability, ApplicationContextAwar
      * Enriches the given {@link Encoder} by wrapping it in a {@link DecoratedEncoder}
      * that supports auto-refresh on configuration changes.
      *
-     * <h3>Example Usage</h3>
+     * <h4>Example Usage</h4>
      * <pre>{@code
      * Encoder original = new Encoder.Default();
      * Encoder enriched = capability.enrich(original);
@@ -181,7 +198,7 @@ public class AutoRefreshCapability implements Capability, ApplicationContextAwar
      * Enriches the given {@link ErrorDecoder} by wrapping it in a {@link DecoratedErrorDecoder}
      * that supports auto-refresh on configuration changes.
      *
-     * <h3>Example Usage</h3>
+     * <h4>Example Usage</h4>
      * <pre>{@code
      * ErrorDecoder original = new ErrorDecoder.Default();
      * ErrorDecoder enriched = capability.enrich(original);
@@ -205,7 +222,7 @@ public class AutoRefreshCapability implements Capability, ApplicationContextAwar
      * Enriches the given {@link RequestInterceptor} by registering it in the
      * {@link FeignComponentRegistry} as part of a {@link io.microsphere.spring.cloud.openfeign.components.CompositedRequestInterceptor}.
      *
-     * <h3>Example Usage</h3>
+     * <h4>Example Usage</h4>
      * <pre>{@code
      * RequestInterceptor original = template -> template.header("X-Custom", "value");
      * RequestInterceptor enriched = capability.enrich(original);
@@ -226,7 +243,7 @@ public class AutoRefreshCapability implements Capability, ApplicationContextAwar
      * Enriches the given {@link QueryMapEncoder} by wrapping it in a {@link DecoratedQueryMapEncoder}
      * that supports auto-refresh on configuration changes.
      *
-     * <h3>Example Usage</h3>
+     * <h4>Example Usage</h4>
      * <pre>{@code
      * QueryMapEncoder original = new QueryMapEncoder.Default();
      * QueryMapEncoder enriched = capability.enrich(original);

@@ -34,7 +34,7 @@ public class RegistrationRegisteredEvent extends RegistrationEvent {
      * Create a new {@link RegistrationRegisteredEvent} indicating that a
      * {@link Registration} has been registered with the {@link ServiceRegistry}.
      *
-     * <h3>Example Usage</h3>
+     * <h4>Example Usage</h4>
      * <pre>{@code
      * ServiceRegistry<Registration> registry = ...;
      * Registration registration = ...;
@@ -52,7 +52,7 @@ public class RegistrationRegisteredEvent extends RegistrationEvent {
     /**
      * Returns the {@link Type} of this event, which is always {@link Type#REGISTERED}.
      *
-     * <h3>Example Usage</h3>
+     * <h4>Example Usage</h4>
      * <pre>{@code
      * RegistrationRegisteredEvent event = ...;
      * RegistrationEvent.Type type = event.getType();

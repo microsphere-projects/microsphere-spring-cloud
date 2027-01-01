@@ -39,7 +39,7 @@ import static java.lang.annotation.RetentionPolicy.RUNTIME;
  * (via the property defined in {@link CommonsPropertyConstants#FEATURES_ENABLED_PROPERTY_NAME}) and the
  * {@link FeaturesEndpoint} actuator endpoint is exposed and accessible.
  *
- * <h3>Example Usage</h3>
+ * <h2>Example Usage</h2>
  * <pre>{@code
  * @Configuration
  * @ConditionalOnFeaturesAvailable

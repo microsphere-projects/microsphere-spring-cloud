@@ -63,7 +63,7 @@ public class EventPublishingRegistrationAspect implements ApplicationContextAwar
      * AOP advice executed before {@link ServiceRegistry#register(Registration)}, publishing a
      * {@link RegistrationPreRegisteredEvent} and applying {@link RegistrationCustomizer customizations}.
      *
-     * <h3>Example Usage</h3>
+     * <h4>Example Usage</h4>
      * <pre>{@code
      * // This advice is triggered automatically when ServiceRegistry.register() is called:
      * serviceRegistry.register(registration);
@@ -77,7 +77,7 @@ public class EventPublishingRegistrationAspect implements ApplicationContextAwar
     @Before(value = REGISTER_POINTCUT_EXPRESSION, argNames = "registry, registration")
     public void beforeRegister(ServiceRegistry registry, Registration registration) {
         if (isIgnored(registry)) {
-            return; // Remove redundant deregister
+            return; // Ignore the MultipleServiceRegistry to avoid duplicate events
         }
         context.publishEvent(new RegistrationPreRegisteredEvent(registry, registration));
         registrationCustomizers.forEach(customizer -> {
@@ -89,7 +89,7 @@ public class EventPublishingRegistrationAspect implements ApplicationContextAwar
      * AOP advice executed before {@link ServiceRegistry#deregister(Registration)}, publishing a
      * {@link RegistrationPreDeregisteredEvent}.
      *
-     * <h3>Example Usage</h3>
+     * <h4>Example Usage</h4>
      * <pre>{@code
      * // This advice is triggered automatically when ServiceRegistry.deregister() is called:
      * serviceRegistry.deregister(registration);
@@ -103,7 +103,7 @@ public class EventPublishingRegistrationAspect implements ApplicationContextAwar
     @Before(value = DEREGISTER_POINTCUT_EXPRESSION, argNames = "registry, registration")
     public void beforeDeregister(ServiceRegistry registry, Registration registration) {
         if (isIgnored(registry)) {
-            return; // Remove redundant deregister
+            return; // Ignore the MultipleServiceRegistry to avoid duplicate events
         }
         context.publishEvent(new RegistrationPreDeregisteredEvent(registry, registration));
     }
@@ -112,7 +112,7 @@ public class EventPublishingRegistrationAspect implements ApplicationContextAwar
      * AOP advice executed after {@link ServiceRegistry#register(Registration)}, publishing a
      * {@link RegistrationRegisteredEvent}.
      *
-     * <h3>Example Usage</h3>
+     * <h4>Example Usage</h4>
      * <pre>{@code
      * // This advice is triggered automatically after ServiceRegistry.register() completes:
      * serviceRegistry.register(registration);
@@ -126,7 +126,7 @@ public class EventPublishingRegistrationAspect implements ApplicationContextAwar
     @After(value = REGISTER_POINTCUT_EXPRESSION, argNames = "registry, registration")
     public void afterRegister(ServiceRegistry registry, Registration registration) {
         if (isIgnored(registry)) {
-            return; // Remove redundant deregister
+            return; // Ignore the MultipleServiceRegistry to avoid duplicate events
         }
         context.publishEvent(new RegistrationRegisteredEvent(registry, registration));
     }
@@ -135,7 +135,7 @@ public class EventPublishingRegistrationAspect implements ApplicationContextAwar
      * AOP advice executed after {@link ServiceRegistry#deregister(Registration)}, publishing a
      * {@link RegistrationDeregisteredEvent}.
      *
-     * <h3>Example Usage</h3>
+     * <h4>Example Usage</h4>
      * <pre>{@code
      * // This advice is triggered automatically after ServiceRegistry.deregister() completes:
      * serviceRegistry.deregister(registration);
@@ -149,7 +149,7 @@ public class EventPublishingRegistrationAspect implements ApplicationContextAwar
     @After(value = DEREGISTER_POINTCUT_EXPRESSION, argNames = "registry, registration")
     public void afterDeregister(ServiceRegistry registry, Registration registration) {
         if (isIgnored(registry)) {
-            return; // Remove redundant deregister
+            return; // Ignore the MultipleServiceRegistry to avoid duplicate events
         }
         context.publishEvent(new RegistrationDeregisteredEvent(registry, registration));
     }
@@ -162,7 +162,7 @@ public class EventPublishingRegistrationAspect implements ApplicationContextAwar
      * Sets the {@link ApplicationContext} used to publish registration events and
      * to look up {@link RegistrationCustomizer} instances.
      *
-     * <h3>Example Usage</h3>
+     * <h4>Example Usage</h4>
      * <pre>{@code
      * // Called automatically by Spring's ApplicationContextAware callback:
      * aspect.setApplicationContext(applicationContext);
