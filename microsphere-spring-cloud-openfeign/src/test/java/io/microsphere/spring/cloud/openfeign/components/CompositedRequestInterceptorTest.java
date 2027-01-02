@@ -107,6 +107,33 @@ class CompositedRequestInterceptorTest {
     }
 
     @Test
+    void testRefreshWithOnlyDefaultConfiguration() {
+        this.feignClientProperties.getConfig().remove(this.contextId);
+        assertSingleConfigurationApplied(getDefaultConfiguration());
+    }
+
+    @Test
+    void testRefreshWithOnlyCurrentConfiguration() {
+        this.feignClientProperties.getConfig().remove(this.feignClientProperties.getDefaultConfig());
+        assertSingleConfigurationApplied(getCurrentConfiguration());
+    }
+
+    private void assertSingleConfigurationApplied(FeignClientConfiguration configuration) {
+        initFeignClientConfiguration(configuration);
+        this.interceptor.refresh();
+
+        RequestTemplate template = new RequestTemplate();
+        this.interceptor.apply(template);
+        assertEquals(3, this.interceptor.getRequestInterceptors().size());
+        assertTrue(template.headers().get(TEST_NAME).contains(TEST_VALUE));
+        assertTrue(template.queries().get(TEST_NAME).contains(TEST_VALUE));
+
+        this.feignClientProperties.getConfig().clear();
+        this.interceptor.refresh();
+        assertTrue(this.interceptor.getRequestInterceptors().isEmpty());
+    }
+
+    @Test
     void testRefreshOnDefaultConfiguration() {
         FeignClientConfiguration defaultConfiguration = getDefaultConfiguration();
         testRefresh(defaultConfiguration);
