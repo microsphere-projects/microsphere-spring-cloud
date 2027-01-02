@@ -45,6 +45,7 @@ import static io.microsphere.spring.web.metadata.WebEndpointMapping.Kind.SERVLET
 import static io.microsphere.spring.web.metadata.WebEndpointMapping.servlet;
 import static io.microsphere.util.StringUtils.EMPTY_STRING;
 import static io.microsphere.util.StringUtils.EMPTY_STRING_ARRAY;
+import static java.lang.Integer.valueOf;
 import static java.lang.System.currentTimeMillis;
 import static java.net.URI.create;
 import static java.util.Collections.emptyList;
@@ -63,7 +64,7 @@ import static org.junit.jupiter.api.Assertions.assertTrue;
  */
 public class ServiceInstanceUtilsTest {
 
-    private static final Integer WEB_ENDPOINT_MAPPING_ID = Integer.valueOf(12345);
+    private static final Integer WEB_ENDPOINT_MAPPING_ID = valueOf(12345);
 
     private static final String WEB_ENDPOINT_MAPPING_URL_PATTERN = "/test";
 
